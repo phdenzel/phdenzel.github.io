@@ -1,0 +1,4 @@
+/* sunset progress */
+.reveal.progress-sunset {
+  --progress-gradient: linear-gradient(to right, #4158D0, #C850C0, #FFCC70);
+}

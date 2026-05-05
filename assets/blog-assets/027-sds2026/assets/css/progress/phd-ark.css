@@ -1,0 +1,4 @@
+/* phd-ark progress */
+.reveal.progress-phd-ark {
+  --progress-gradient: linear-gradient(to right, #191919, #5F8AF7, #FDB760);
+}

@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Intrinsic and Post-Hoc Explainability</title>
+<meta name="author" content="Philipp Denzel"/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="assets/css/phd-ark.css" id="theme"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/monokai.css"/>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/progress/phd-ark.css">
+<link rel="stylesheet" href="assets/css/phd-ark.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" class="slide-title has-logo">
+<div class="title-image">
+<img class="title-image" src="assets/imgs/common/CAI_background.jpg">
+</div>
+<div class="title-box">
+<h1>Intrinsic and Post-Hoc Explainability</h1>
+<h2>for Anomaly Detection in Network Intrusion Detection Systems</h2>
+<div><span data-config="collaborators"></span></div>
+<div><span data-config="addresses"></span></div>
+<div><span data-config="location"></span></div>
+</div>
+<div class="title-meta">
+<span data-config="institution"></span>&nbsp;|&nbsp;<span data-config="department"></span><br>
+2026-05-06 &nbsp;|&nbsp; Philipp Denzel
+</div>
+<div class="collab-logos">
+<img src="assets/logos/armasuisse-logo-color.svg" alt="armasuisse"><span>Armasuisse CYD campus</span>
+<!-- <img src="assets/logos/uzh-logo-white.svg" alt="UZH"><span></span><br> -->
+<!-- <img src="assets/logos/eth-logo-white.svg" alt="ETH"><span></span><br> -->
+</div>
+<div class="particles-host" id="phd-ark-particles"></div>
+</section>
+<script>
+  REVEALJS_VERSION = '5.2.1';
+
+  Object.assign(CONFIG, {
+    email:         'denp@zhaw.ch',
+    location:      'SDS2026, Zurich',
+    project:       'XAI4IDS',
+    collaborators: [
+      'Philipp Denzel$^1$',
+      /* 'Daniel Barco$^1$', */
+      'Marc Stadelmann$^1$',
+      'Morris Ohrnberger$^1$',
+      'Yago Lizarribar Carrillo$^2$',
+      '<br>Gérôme Bovet$^2$',
+      /* 'Michele Bianco$^4$', */
+      /* 'Prasenjit Saha$^5$', */
+      'Frank-Peter Schilling$^1$',
+      'Jasmia Bogojeska$^1$',
+      /* 'Elena Gavagnin$^{1,2}$', */
+    ],
+
+    addresses: [
+      "$^1$Centre for Artificial Intelligence, ZHAW, Winterthur",
+      "<br>$^2$Cyber-Defence Campus, armasuisse S+T, Thun",
+      /* "<br>$^3$Institute of Business Information Technology, ZHAW, Winterthur" */
+      /* "<br>$^4$Institute for Particle Physics & Astrophysics, ETHZ, Zurich" */
+      /* "<br>$^5$Department of Astrophysics, UZH, Zurich" */
+    ],
+
+    logos: [
+      'assets/logos/zhaw-logo*.svg',
+    ],
+    theme: 'zhaw',
+    progressGradient: 'zhaw',
+    
+    /* particles: {
+      enabled: true,
+      preset:  'links',
+    }, */
+ });
+
+</script>
+<section>
+<section id="slide-qr-code" class="slide-dark has-logo">
+<h2 id="qr-code">Slides</h2>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<div class="centered-col" id="org55a65fe">
+<p class="col-header" style="margin: 0;">
+<b>Slides (online version)</b>
+</p>
+
+<div id="qrcode" style="background: white; padding: 16px; border-radius: 8px; margin: 0 auto;" class="div">
+
+</div>
+
+
+<p style="text-align: center; opacity: 0.6;">
+on <a href="https://phdenzel.github.io/assets/blog-assets/027-sds2026/slides.html" style="text-align: center; opacity: 0.6;">phdenzel.github.io</a>
+</p>
+
+</div>
+
+
+<script>
+new QRCode(document.getElementById("qrcode"), {
+text: "https://phdenzel.github.io/assets/blog-assets/027-sds2026/slides.html",
+width: 320,
+height: 320,
+colorDark: "#000000",
+colorLight: "#ffffff",
+correctLevel: QRCode.CorrectLevel.H
+});
+</script>
+</section>
+</section>
+<section>
+<section id="slide-outlook" class="slide-theme has-logo">
+<h2 id="outlook">Outlook</h2>
+<ol style="margin-top: 80px; margin-left: 200px; font-size: 38px;">
+<li>Recent developments in cybersecurity</li>
+<li>Challenges for Network Intrusion Detection Systems (NIDS)</li>
+<li>Benchmarks for AI-based NIDS?</li>
+<li>Our study
+<ul>
+<li>Anomaly Transformer architecture</li>
+<li>Intrinsic explainability</li>
+<li>Post-hoc techniques</li>
+
+</ul></li>
+<li>Our future plans</li>
+
+</ol>
+</section>
+</section>
+<section>
+<section id="slide-cybersecurity" class="slide-light has-logo hide-heading">
+<h2 id="cybersecurity">Cybersecurity</h2>
+<div style="overflow: hidden; margin-top: 0; max-height: 640px;" class="cols" id="org395587d">
+<div class="col" id="org8a00729">
+<p class="col-header" style="margin-left: 0; margin-top: 50px;">
+<b>Cybersecurity <br />
+is a cat-and-mouse game</b>
+</p>
+
+<p>
+Every system that stores, transmits, or processes data is a potential target.
+Attackers need to find only  <span style="color: var(--ark-red);">one gap</span>,
+defenders must close them all.
+</p>
+
+<p>
+And yet, the most damaging attacks often exploit the simplest mistakes.
+</p>
+
+<p>
+<a href="https://heartbleed.com/">Heartbleed</a> was such a vulnerability, <br />
+cf. <a href="https://xkcd.com/1354">XKCD 1354: Heartbleed Explanation</a>
+</p>
+
+</div>
+
+<div class="col" id="org0cffef1">
+
+<div id="org6c0b377" class="figure">
+<p><img src="https://imgs.xkcd.com/comics/heartbleed_explanation.png" alt="heartbleed_explanation.png" width="500px" height="100%" style="object-fit: cover; object-position: top;" />
+</p>
+</div>
+
+</div>
+
+</div>
+
+
+<aside class="notes">
+<p>
+Slide 1 shows Meg making legitimate heartbeat requests — the normal, intended
+behavior. Use this to explain the protocol before the exploit lands on slide 2.
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-heartbleed" class="slide-light has-logo hide-heading">
+<h2 id="heartbleed">Heartbleed</h2>
+<div style="overflow: hidden; margin-top: 0; max-height: 640px;" class="cols" id="orgd823fcb">
+<div class="col" id="orge04f50f">
+
+<div id="orge9550d8" class="figure">
+<p><img src="https://imgs.xkcd.com/comics/heartbleed_explanation.png" alt="heartbleed_explanation.png" width="500px" height="618px" style="object-fit: cover; object-position: bottom; display: block;" />
+</p>
+</div>
+
+</div>
+
+<div class="col" id="org06cebc3">
+<p class="col-header" style="margin-top: 100px;">
+<b>Heartbleed</b> (CVE-2014-0160)
+</p>
+
+<p>
+A missing length check in OpenSSL's heartbeat extension let any client
+request up to <b>64 KB of live server memory</b> per packet;
+passwords, private keys, session tokens.
+</p>
+
+<ul>
+<li>~500,000 servers affected</li>
+<li>est. $500M in remediation</li>
+
+</ul>
+
+<p class="small" style="margin-top: 0.6em; color: var(--ark-red);">
+No authentication required. <br />
+No entry in the logs. <br />
+Silent by design.
+</p>
+
+</div>
+
+</div>
+
+
+<aside class="notes">
+<p>
+Now Meg exploits the missing check — asking for 500 letters of "HAT" and
+receiving a dump of live server memory. The punchline: no log entry, no alert.
+</p>
+
+<p>
+Segue: "Heartbleed was 2014. Today the attackers have frontier AI."
+→ cue Mythos hook.
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-claude-mythos" class="slide-light has-logo hide-heading">
+<h2 id="claude-mythos">AI Raises the Stakes</h2>
+<div style="overflow: hidden; margin: 0; max-height: 640px;" class="cols" id="orgf1aaa5b">
+<div style="display: grid; grid-template-rows: 1fr 2fr; gap: 8px; padding: 4px;" class="col" id="org6858351">
+<p style="width: auto; height: 250px; margin-left: 40px; object-fit: contain; border-radius: 8px;">
+ <span style="font-size: 12px;"><a href="https://www.nytimes.com/2026/04/07/technology/anthropic-claims-its-new-ai-model-mythos-is-a-cybersecurity-reckoning.html">New York Times</a>; Credit: Samyukta Lakshmi/Bloomberg </span><br>
+<img src="https://static01.nyt.com/images/2026/04/06/business/ROOSE-claude/ROOSE-claude-jumbo.jpg?quality=75&amp;auto=webp" alt="ROOSE-claude-jumbo.jpg?quality=75&amp;auto=webp" style="width: auto; height: 250px; margin-left: 40px; object-fit: contain; border-radius: 8px;" />
+</p>
+
+<div id="orgced7f7e" class="figure">
+<p><img src="https://red.anthropic.com/2026/mythos-preview/FRT-Blog-Chart-CMP-Firefox-exploit@2x.png" alt="FRT-Blog-Chart-CMP-Firefox-exploit@2x.png" style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px;" />
+</p>
+</div>
+
+</div>
+
+<div class="col" id="org547ac84">
+<p class="col-header" style="margin-top: 40px;">
+<b>AI as Offensive Weapon</b>
+</p>
+
+<p>
+In April 2026, Anthropic withheld <b>Claude Mythos Preview</b> from public release
+due to its cybersecurity capabilities, the first time a leading AI lab did so.
+</p>
+<p style="margin-top: 0.2em;">
+Key findings from the Anthropic Red Team:
+</p>
+<ul>
+<li>Zero-days in <b>every major OS and browser</b></li>
+<li>A <b>27-year-old</b> OpenBSD bug, exploited fully autonomously</li>
+<li>successful Firefox exploit trials: <br />
+Opus 4.6 ×2 → Mythos Preview <b>×181</b></li>
+
+</ul>
+<p class="small" style="margin-top: 0.8em; color: var(--ark-red);">
+The window between discovery and exploit has collapsed.
+</p>
+
+<p>
+<span style="font-size: 12px;">Source: <a href="https://red.anthropic.com/2026/mythos-preview/">Anthropic Red Team Blog</a>, April 7 2026</span>
+</p>
+
+</div>
+
+</div>
+
+<aside class="notes">
+<p>
+The chart is the money shot — it makes the capability jump visceral without
+needing words. Walk through it: same vulnerabilities, same benchmark, 2 vs 181.
+</p>
+
+<p>
+Then land the segue: "This is the threat landscape your IDS is operating in.
+And when an attack succeeds, what does your detection system tell you? Nothing —
+unless it's been designed to explain what it sees."
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-nids" class="slide-theme has-logo hide-heading">
+<h2 id="nids">Detection is Not Enough</h2>
+<div class="section-chapter" id="orge267733">
+<p>
+Network intrusion detection systems (NIDS)
+</p>
+
+</div>
+
+<div class="section-statement" id="orgc35af92">
+<p>
+We can detect anomalies. <br />
+  But can we <i>explain</i> them?
+</p>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-black-box-problem" class="slide-light has-logo hide-heading">
+<h2 id="black-box-problem">The Black-Box Problem</h2>
+<p class="col-header">
+<b>Intrusion Detection Systems are blind</b>
+</p>
+
+<p>
+Modern ML-based IDS achieve high accuracy
+but produce no justification for their decisions.
+</p>
+<div class="cols" id="org420386b">
+<div class="col" id="org271a771">
+<p class="col-header">
+<b>What analysts need</b>
+</p>
+<ul>
+<li><i>Why</i> was this flagged?</li>
+<li>Which <i>features</i> drove the alert?</li>
+<li>Is this a <i>false positive</i>?</li>
+<li>What <i>action</i> should I take?</li>
+
+</ul>
+
+</div>
+<div class="col" id="org6d7fa49">
+<p class="col-header">
+<b>What they get</b>
+</p>
+<ul>
+<li><span style="color: var(--ark-red);">anomaly score: 0.94</span></li>
+<li><span style="color: var(--ark-red);">label: malicious</span></li>
+<li><span style="color: var(--ark-red);">confidence: high</span></li>
+
+</ul>
+<p class="small" style="margin-top: 1.2em; color: var(--theme-secondary);">
+A system analysts cannot interpret is useless.
+</p>
+
+</div>
+
+</div>
+
+
+<aside class="notes">
+<p>
+This is the core motivation slide. The contrast between the two columns is the
+whole argument for your paper in one slide.
+</p>
+
+<p>
+The Mythos hook made the threat vivid — now make the gap vivid.
+Even a perfect detector is useless if the analyst can't act on it.
+Segue: "This is what our work addresses — dual-track explainability for IDS."
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-our-approach" class="slide-light has-logo hide-heading">
+<h2 id="our-approach">Our Approach</h2>
+<p class="col-header" style="margin-left: 0;">
+<b>Models with inherent explainability potential</b>
+</p>
+
+<div class="cols" id="orga77e543">
+<div class="col" id="orgc6523ba">
+<p class="col-header">
+<b>Our approach</b>
+</p>
+
+<ul>
+<li>Transformer-based anomaly detector <b><a href="https://doi.org/10.48550/arXiv.2110.02642">AnomalyTransformer</a></b> (AT) trained on <br />
+network flow data</li>
+<li>evaluated on the <b><a href="https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/intrusion-detection-dataset-bccc-cic-ids2017/">BCCC-CIC-IDS-2017</a></b> (revised) benchmark (114 features).</li>
+
+</ul>
+
+<p>
+Two complementary explanation tracks:
+</p>
+<ul style="margin-top: 0.32em;">
+<li><b>Intrinsic</b>: attention weights from
+the model</li>
+<li><b>Post-hoc</b>: <a href="https://opensource.salesforce.com/OmniXAI/latest/tutorials/timeseries/shap.html">KernelSHAP</a> for time-series data</li>
+
+</ul>
+
+</div>
+
+<div class="col" id="org5abede4">
+<p class="col-header">
+<b>What this gives analysts</b>
+</p>
+
+<ul>
+<li>Feature-level evidence <b>per alert</b></li>
+<li>Signals from two independent XAI methods</li>
+<li>A basis for incident report writing</li>
+<li>A path to <b>auditable</b> decisions</li>
+
+</ul>
+<p class="small" style="margin-left: 1.6em; margin-top: 1.2em; color: var(--theme-secondary);">
+Accuracy is necessary. <br />
+Explainability is what makes a system deployable.
+</p>
+
+</div>
+
+</div>
+
+<aside class="notes">
+<p>
+This is the pivot from problem to contribution. Keep it high-level here —
+the architecture details and results each get their own slides.
+</p>
+
+<p>
+Emphasise the "two tracks" framing: intrinsic and post-hoc explanations are
+not redundant — they are complementary evidence. When they agree, confidence
+is high. When they diverge, that divergence is itself informative.
+</p>
+
+<p>
+Segue: "Let me walk you through the dataset and setup first."
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-dataset" class="slide-light has-logo hide-heading">
+<h3 id="dataset">Benchmark dataset</h3>
+<p class="col-header" style="margin-left: 0;">
+<b>BCCC-CIC-IDS-2017 Benchmark</b>
+</p>
+
+<p>
+Realistic NIDS datasets are rare most are synthetic, outdated, or contain labelling errors.
+</p>
+
+<div class="cols" id="org7431833">
+<div class="col" id="org253f8fe">
+<p class="col-header" style="margin-top: 0.32em;">
+<b>Why this dataset?</b>
+</p>
+
+<p>
+The revised <b><a href="https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/intrusion-detection-dataset-bccc-cic-ids2017/">BCCC-CIC-IDS-2017</a></b> version fixes mislabelled flows
+and removes ground-truth leakage from the widely-used <a href="https://www.unb.ca/cic/datasets/ids-2017.html">CIC-IDS-2017</a>, enabling fair evaluation.
+</p>
+
+<p style="margin-top: 0.8em;">
+<b>114 features</b> derived from raw network flows, <br />
+no payload inspection required.
+</p>
+
+</div>
+
+<div class="col" id="org055fd7d">
+<p class="col-header" style="margin-top: 0.32em;">
+<b>Attack categories</b>
+</p>
+<ul>
+<li>DoS / DDoS</li>
+<li>Botnet</li>
+<li>Port scanning</li>
+<li>Brute force (web access, SSH/SFTP)</li>
+<li>Web attacks (SQL injection, XSS)</li>
+<li>Exploitation (Heartbleed, infiltration)</li>
+
+</ul>
+<p class="small" style="margin-top: 1.2em; color: var(--theme-secondary);">
+Highly imbalanced, benign traffic dominates. <br />
+Realistic class distribution is preserved.
+</p>
+
+</div>
+
+</div>
+
+<aside class="notes">
+<p>
+Spend a sentence on why the corrected dataset matters — reviewers and audience
+members familiar with IDS literature will know the original dataset's reputation.
+Using the corrected version is a methodological choice worth flagging explicitly.
+</p>
+
+<p>
+The "no payload inspection" point is important for the deployment story later:
+a flow-level detector can run at line rate and generalises across encrypted traffic.
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-architecture" class="slide-light has-logo hide-heading">
+<h3 id="architecture">Model Architecture</h3>
+<p class="col-header" style="margin-left: 0;">
+<b>Transformer-Based Anomaly Detection</b>
+</p>
+
+
+<div id="org1fdf069" class="figure">
+<p><img src="./assets/imgs/xai4ids/anomaly_transformer_framework.png" alt="anomaly_transformer_framework.png" width="100%" />
+</p>
+<p><span class="figure-number">Figure 1: </span> <a href="https://arxiv.org/abs/2110.02642">Xu et al. (2022)</a> </p>
+</div>
+
+
+<aside class="notes">
+<p>
+Keep this brief — the architecture is a means to an end, not the main
+contribution. The audience should leave remembering the XAI result,
+not the layer count.
+</p>
+
+<p>
+The key point worth stressing: attention weights are not an afterthought —
+they are structurally embedded in the model and available for free at
+inference time. This is what makes the intrinsic track possible.
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-performance" class="slide-light has-logo hide-heading">
+<h3 id="performance">Performance comparison</h3>
+<p class="col-header" style="margin-left: 0;">
+<b>Performance comparison</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Model</th>
+<th scope="col" class="org-right">Accuracy</th>
+<th scope="col" class="org-right">Precision</th>
+<th scope="col" class="org-right">Recall</th>
+<th scope="col" class="org-right">F1-score</th>
+<th scope="col" class="org-left">AUROC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Anomaly Transformer</td>
+<td class="org-right"><b>0.972</b></td>
+<td class="org-right"><b>0.987</b></td>
+<td class="org-right">0.960</td>
+<td class="org-right"><b>0.973</b></td>
+<td class="org-left"><b>0.970</b></td>
+</tr>
+
+<tr>
+<td class="org-left">TimesNet</td>
+<td class="org-right">0.859</td>
+<td class="org-right">0.955</td>
+<td class="org-right">0.772</td>
+<td class="org-right">0.854</td>
+<td class="org-left">0.919</td>
+</tr>
+
+<tr>
+<td class="org-left">Isolation Forest</td>
+<td class="org-right">0.565</td>
+<td class="org-right">0.552</td>
+<td class="org-right"><b>0.992</b></td>
+<td class="org-right">0.709</td>
+<td class="org-left">-</td>
+</tr>
+</tbody>
+</table>
+
+<ul>
+<li><b>Unsupervised training</b> with high class imbalance</li>
+<li><b>Isolation Forest</b> catches almost all anomalies but creates an overload of false positives for analysts</li>
+<li>AT has strong recall compared to <b>TimesNet</b> (SOTA CNN-based anomaly detector)</li>
+<li>AT performs <b>consistent</b> across all types of attacks (even unseen anomaly types)</li>
+<li>Other benchmarks yield similar results</li>
+
+</ul>
+
+<aside class="notes">
+<p>
+Let the numbers land before moving on — pause after the stat row.
+</p>
+
+<p>
+If anyone asks about the class imbalance: you preserved the realistic
+distribution rather than oversampling, so these numbers are not
+artificially inflated.
+</p>
+
+<p>
+Segue: "Strong detection is necessary — but not sufficient. The next
+question is: can we explain what the model saw?"
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-intrinsic-xai" class="slide-light has-logo hide-heading">
+<h2 id="intrinsic-xai">Dual-Track Intrinsic Explainability</h2>
+<p class="col-header" style="margin-left: 0;">
+<b>Dual-Track Intrinsic Explanations</b>
+</p>
+
+<div style="overflow: hidden; margin-top: 0; max-height: 620px;" class="cols" id="org26e3b0f">
+<div height="620px" style="display: grid; grid-template-rows: 1fr 2fr; gap: 8px; padding: 4px;" class="col" id="orgf53f35d">
+<div style="display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; height: 200px;" class="div" id="org2d2bb24">
+
+<div id="org2b344f3" class="figure">
+<p><img src="./assets/imgs/xai4ids/attention_b135_L2_H3_prior.png" alt="attention_b135_L2_H3_prior.png" width="100%" height="100%" style="object-fit: contain;" />
+</p>
+</div>
+
+<div id="org6645ca6" class="figure">
+<p><img src="./assets/imgs/xai4ids/attention_b135_L2_H3_sigma.png" alt="attention_b135_L2_H3_sigma.png" width="100%" height="100%" style="object-fit: contain;" />
+</p>
+</div>
+
+</div>
+
+
+<div id="org9775971" class="figure">
+<p><img src="./assets/imgs/xai4ids/attention_b135_L2_H3_softmax.png" alt="attention_b135_L2_H3_softmax.png" style="width: 100%; height: 280px; padding-top: 18px; object-fit: contain; display: block;" />
+</p>
+</div>
+
+</div>
+
+<div style="align-self: start;" class="col" id="org2422f73">
+<p class="col-header" style="margin-top: 0; margin-bottom: 10px; font-size: 32px; top: 0">
+<b>Prior association heatmap &amp; σ-curve</b>
+</p>
+<p style="margin-top: 0;">
+The Gaussian prior narrows at anomalous time steps; a sharper diagonal peak signals <b>concentrated local associations</b>, characteristic of anomalies.
+A dip in σ at step 13 is a concise, unambiguous diagnostic; available at zero additional cost.
+</p>
+
+<p class="col-header" style="margin-top: 1.6em; margin-bottom: 10px; font-size: 32px;">
+<b>Attention map</b>
+</p>
+<p style="margin-top: 0; margin-bottom: 20px;">
+Row-wise weights reveal <b>temporal precursors</b>,
+earlier events that contributed to triggering
+the anomaly. Column-wise bright stripes mark
+the anomalous step as globally salient.
+</p>
+
+</div>
+
+</div>
+
+<aside class="notes">
+<p>
+Walk through the three figures top to bottom:
+</p>
+<ol>
+<li>Heatmap — locality of the prior, sharper diagonal at step 13</li>
+<li>σ-curve — the dip is the clearest single signal, easy for analysts to scan</li>
+<li>Attention map — the vertical bright stripe at step 13 shows the model
+flagged it as salient across all queries; the row leading into it shows
+which earlier packets set up the detection</li>
+
+</ol>
+
+<p>
+All three are extracted at zero additional cost at inference time.
+Segue: "This tells us <b>when</b> and <b>what preceded</b> the anomaly.
+The post-hoc track tells us <b>which features</b> drove the score."
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-feature-attributions" class="slide-light has-logo hide-heading">
+<h2 id="feature-attributions">Complementary Explainability Modalities</h2>
+<p class="col-header" style="margin-left: 0;">
+<b>Two Complementary Explanation Modalities</b>
+</p>
+<div class="cols" id="org15bce6f">
+<div style="display: grid; grid-template-rows: 1fr 2fr; gap: 0px; padding: 0px;" class="col" id="orgabeb7c5">
+
+<div id="orgd176bd7" class="figure">
+<p><img src="./assets/imgs/xai4ids/attn_feat_attr_b135_t13.png" alt="attn_feat_attr_b135_t13.png" style="width: auto; height: 200px; margin-left: 40px; object-fit: contain; border-radius: 8px;" />
+</p>
+</div>
+
+<div id="orgf1c509e" class="figure">
+<p><img src="./assets/imgs/xai4ids/shap_feat_attr_b0135.png" alt="shap_feat_attr_b0135.png" style="width: auto; height: 250px; object-fit: contain; border-radius: 8px;" />
+</p>
+</div>
+
+</div>
+<div class="col" id="org0e26120">
+<p class="col-header" style="margin-top: 0; font-size: 32px;">
+<b>Intrinsic</b>
+</p>
+
+<p>
+Prior association heatmaps and σ-curves
+localize <b>when</b> in the window the anomaly occurs.
+Attention feature attribution reveals <b>which
+features</b> the model focused on at that time step.
+</p>
+<p class="col-header" style="margin-top: 0.8em; font-size: 32px;">
+<b>Post-hoc</b>
+</p>
+
+<p>
+Time-aware KernelSHAP answers: "Which features,
+if absent, would most reduce the anomaly score?"
+Emphasizes <b>packet statistics and flag families</b>
+</p>
+<p class="small" style="margin-top: 1em; color: var(--ark-red);">
+We observed minimal overlap between the two feature sets.
+Relying on a single modality is insufficient.
+</p>
+
+</div>
+
+</div>
+
+<aside class="notes">
+<p>
+The key finding is the minimal overlap between intrinsic and SHAP attributions.
+This is not a bug — it is the point. The two tracks answer different questions:
+</p>
+<ul>
+<li>Intrinsic: "Where did the model look to form associations?"</li>
+<li>SHAP: "Which inputs, if removed, would change the score?"</li>
+
+</ul>
+
+<p>
+For the Port Scan example in the paper: intrinsic highlights fwd<sub>packets</sub><sub>rate</sub>
+and avg<sub>fwd</sub><sub>packets</sub><sub>per</sub><sub>bulk</sub>; SHAP highlights fwd<sub>packets</sub><sub>IAT</sub><sub>std</sub> and
+syn<sub>flag</sub><sub>counts</sub>. Both are correct — they reflect different aspects of the
+same attack signature.
+</p>
+
+<p>
+Segue: "Let me show you what this looks like end-to-end on a real alert."
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-implications" class="slide-light has-logo hide-heading">
+<h2 id="implications">Implications for Deployment</h2>
+<p class="col-header" style="margin-left: 0; margin-bottom: 0;">
+<b>Towards Auditable IDS</b>
+</p>
+<div style="gap: 24px; align-items: start; margin-top: 0;" class="cols" id="orgdc34015">
+<div class="col" id="orgcd5d24e">
+<p class="col-header">
+What analysts gain
+</p>
+
+<p>
+<b>Temporal localization</b>:
+intrinsic explanations pinpoint <i>when</i> in the traffic window the
+anomaly occurred, supporting rapid triage.
+</p>
+
+<p>
+<b>Feature-level audit trail</b>:
+SHAP attributions identify <i>which</i> raw inputs drove the score, aligned
+with domain expertise and attack signatures.
+</p>
+
+<p>
+<b>Model validation</b>:
+when both tracks agree, confidence is high.
+When they diverge, the divergence is itself informative.
+</p>
+
+</div>
+<div class="col" id="orgcf116fb">
+<p class="col-header">
+Recommended workflow
+</p>
+
+<ol>
+<li>Intrinsic σ-curve flags <i>when</i> to look</li>
+<li>Attention map reveals <i>what preceded</i> the event</li>
+<li>SHAP provides <i>feature evidence</i> for the incident report</li>
+
+</ol>
+
+<p style="margin-left: 16px; color: var(--theme-secondary);">
+No single modality is sufficient. <br />
+A multifaceted approach is essential for <br />
+operational trust, compliance, and auditability.
+</p>
+
+</div>
+
+</div>
+
+
+<aside class="notes">
+<p>
+This is the "so what" slide — make it land before moving to future work.
+</p>
+
+<p>
+The three-step workflow is worth saying aloud as a concrete scenario:
+an analyst receives an alert, glances at the σ-curve to confirm the
+time window, checks the attention map for precursor traffic, then
+uses the SHAP bar chart to write the incident report. Each step has
+a corresponding output from the framework.
+</p>
+
+<p>
+The divergence point is subtle but important — if intrinsic and SHAP
+disagree on which
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-future-work" class="slide-light has-logo hide-heading">
+<h2 id="future-work">Future work</h2>
+<p class="col-header" style="margin-left: 0;">
+Open Directions
+</p>
+
+<div class="cols3" id="orgb991cd6">
+<div class="col" id="orgeb9095a">
+<p class="col-header" style="color: var(--ark-green);">
+Ongoing
+</p>
+
+<p>
+<b>Broader benchmark</b>: more realistic datasets for even better validation.
+Testing on <a href="https://zenodo.org/records/14900873">Locked Shields Partners Run 24</a> (and <a href="https://zenodo.org/records/8042347">23</a>).<br />
+Preliminary results:<br />
+AT: F1 ~ 0.81<br />
+TimesNet: F1 ~ 0.72
+</p>
+
+<p>
+<b><a href="https://suricata.io/">Suricata</a> integration</b>:
+combining signature-based and anomaly-based detection
+in a single open-source IDS.
+</p>
+
+</div>
+
+<div class="col" id="org48374b9">
+<p class="col-header" style="color: var(--ark-yellow);">
+Near-term
+</p>
+
+<p>
+<b>Quantitative XAI metrics</b>:
+fidelity and stability scores to evaluate explanation quality
+beyond qualitative comparison.
+</p>
+
+<p>
+<b>Lightweight SHAP</b>:
+near-real-time approximations in live environment.
+</p>
+
+<p>
+<b>Adversarial robustness</b>:
+test stability of detection under evasion attempts.
+</p>
+
+</div>
+
+<div class="col" id="orgc6d2d1b">
+<p class="col-header" style="color: var(--ark-red);">
+Longer-term
+</p>
+
+<p>
+<b>GNN-based IDS</b>:
+topology-aware representations with node-level explanations mapped onto network itself.
+</p>
+
+<p>
+<b>Realtime application</b>:
+empirical validation that dual-track explanations improve decision speed and accuracy in practice.
+</p>
+
+</div>
+
+</div>
+
+
+<aside class="notes">
+<p>
+Lead with the ongoing work — it signals momentum and makes the
+contribution feel alive rather than finished.
+</p>
+
+<p>
+For LSPR23/24: if you have preliminary numbers, put one on the
+slide ("F1 = X.XX on LSPR24") — a single concrete number is worth
+more than any amount of "similar outcomes."
+</p>
+
+<p>
+For Suricata: this is the deployment story made concrete. Suricata
+is the de facto standard open-source IDS — integrating the AT there
+means the framework could be adopted by any organisation running it
+today. That is a strong practical impact statement.
+</p>
+
+<p>
+The colour coding (green/yellow/red) mirrors traffic light semantics
+which audiences read instantly — no legend needed.
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-summary" class="slide-theme has-logo">
+<h2 id="summary">Summary</h2>
+<div class="cols" id="org53f4268">
+<div class="col" id="orgf4e6c71">
+<p class="col-header">
+<b>What we did</b>
+</p>
+
+<p>
+Evaluated the <b>Anomaly Transformer</b> for network intrusion detection
+on the corrected <b>BCCC-CIC-IDS-2017</b> benchmark,
+outperforming CNN-based and classical baselines.
+</p>
+
+<p>
+Introduced a <b>dual-track explainability framework</b> combining
+intrinsic attention signals with time-aware KernelSHAP attributions.
+</p>
+
+</div>
+<div class="col" id="orgab11a01">
+<p class="col-header">
+<b>What we found</b>
+</p>
+
+<p>
+The two explanation modalities are <b>complementary</b>: 
+intrinsic mechanisms localize anomalies <i>in time</i>,<br />
+SHAP provides <i>feature-level</i> audit trails.
+</p>
+
+<p>
+Relying on a single modality is insufficient.<br />
+A <b>multifaceted approach</b> is essential for<br />
+operational trust, compliance, and auditability.
+</p>
+
+</div>
+
+</div>
+<blockquote style="margin-top: 1.2em; padding: 16px 20px; border-left: 4px solid var(--ark-red); font-size: 0.92em; line-height: 1;">
+<p>
+Detection accuracy is necessary, but explainability is what makes a system
+<strong style="color: var(--ark-red);">deployable, auditable, and trustworthy.</strong>
+</p>
+</blockquote>
+
+
+<aside class="notes">
+<p>
+Keep this to 60 seconds — the audience should already know everything
+on this slide. Use it to crystallise the take-home message, not to
+introduce new information.
+</p>
+
+<p>
+The blockquote at the bottom is the one sentence you want them to
+remember when they leave the room. Say it aloud and pause.
+</p>
+
+</aside>
+</section>
+</section>
+<section>
+<section id="slide-contact" class="slide-closing">
+<h2 id="contact">Contact</h2>
+<div class="closing-inner" id="orgf6dba57">
+<div class="cols" id="orgfafb3c7">
+<div class="col" id="orgd6cae7c">
+<div class="closing-contact" id="orga8d90ed">
+<strong><span data-config="presenter"></span></strong><br>
+<span data-config="department"></span>, <span data-config="institution"></span><br>
+Technikumstrasse 71, Winterthur 8400<br>
+<a data-config-href="email" style="color:var(--theme-light);"><span data-config="email"></span></a>
+
+<div id="org00fc98a" class="figure">
+<p><img src="./assets/imgs/common/contact_qr.png" alt="contact_qr.png" width="200px" height="200px" style="border-radius: 16px;" />
+</p>
+</div>
+
+</div>
+
+</div>
+<div class="col" id="org073e564">
+
+<div id="org7fc96cb" class="figure">
+<p><img src="./assets/imgs/common/portrait.jpg" alt="portrait.jpg" width="300px" height="300px" style="border-radius:150px; object-fit: cover;" />
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+</div>
+</div>
+<script src="assets/js/theme.js"></script> <script src="assets/js/footer.js"></script> <script src="assets/js/logos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/search/search.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+controls: true,
+progress: true,
+history: false,
+center: true,
+slideNumber: 'c',
+rollingLinks: false,
+keyboard: true,
+mouseWheel: false,
+fragmentInURL: false,
+hashOneBasedIndex: false,
+pdfSeparateFragments: true,
+overview: true,
+width: 1280,
+height: 720,
+margin: 0.00,
+minScale: 0.20,
+maxScale: 2.00,
+
+transition: 'none',
+transitionSpeed: 'fast',
+hash: true, slideNumber: false, navigationMode: 'linear', controlsTutorial: false, backgroundTransition: 'none', center: false, mathjax3: { mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } }, markdown: { smartypants: true },
+
+// Plugins with reveal.js 4.x
+plugins: [ RevealHighlight, RevealMarkdown, RevealSearch, RevealNotes, RevealMath ],
+
+// Optional libraries used to extend reveal.js
+dependencies: [
+]
+
+});
+</script>
+<script src="assets/js/particles.js"></script>
+</body>
+</html>

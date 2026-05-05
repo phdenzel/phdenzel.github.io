@@ -1,0 +1,677 @@
+/* ─────────────────────────────────────────────────────────────────────
+   phd-ark — Reveal.js Presentation Theme  (phd-ark.css)
+   Core styles only. Theme and progress variants are separate files
+   loaded dynamically by loader.js from:
+     assets/css/themes/{name}.css
+     assets/css/progress/{name}.css
+   ───────────────────────────────────────────────────────────────────── */
+
+/* ─────────── Root variables ─────────────────────────────────────────  */
+:root {
+  /* Structural — shared across all themes */
+  --ark-dark:  #1f1f1e;  /* fixed near-black for slide-dark and letterbox  */
+  --ark-white: #FFFFFF;
+  --ark-black: #000000;
+  --ark-font:  Arial, Helvetica, sans-serif;
+  --slide-footer-h: 32px;
+  --logo-w: 64px;
+  --logo-h: 65.6px;
+
+  /* phd-ark colour palette — available as named vars throughout */
+  --ark-blue:   #5F8AF7;
+  --ark-yellow: #FDB760;
+  --ark-green:  #00AF87;
+  --ark-red:    #FF0087;
+  --ark-purple: #8787FF;
+  --ark-teal:   #4DB5BD;
+
+  /* ── Theme system ──────────────────────────────────────────────────
+     Three-colour role per theme:
+       --theme-primary    dark bg (slide-theme, title, closing)
+       --theme-secondary  accent  (links, h3 headings, controls)
+       --theme-light      vivid accent for text/links on dark slides
+       --theme-surface    section divider and title-box bg
+     Override with a .theme-{name} class below. Defaults = phd-ark.    */
+  --theme-primary:              #191919;
+  --theme-secondary:            #5F8AF7;
+  --theme-light:                #FDB760;
+  --theme-surface:              #5F8AF7;
+  --theme-on-primary:           #FFFFFF;
+  --theme-on-surface:           #191919;
+  --theme-footer-border-dark:   rgba(255,255,255,0.15);
+  --theme-footer-border-surface:rgba(12,12,12,0.15);
+
+  /* Progress bar gradient — default follows phd-ark */
+  --progress-gradient: linear-gradient(to right, #191919, #5F8AF7, #FDB760);
+}
+
+/* ────────── Viewport background ──────────
+   Near-black fill prevents letterboxing when the slide aspect ratio
+   doesn't match the window. */
+html,
+body,
+.reveal-viewport {
+  background: var(--ark-dark);
+}
+
+/* ────────── Reveal.js base overrides ───── */
+.reveal {
+  font-family: var(--ark-font);
+  font-size: 32px;
+  font-weight: normal;
+  color: var(--ark-black);
+}
+
+/* No text shadows */
+.reveal h1, .reveal h2, .reveal h3,
+.reveal h4, .reveal h5, .reveal h6 {
+  font-family: var(--ark-font);
+  font-weight: normal;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: break-word;
+  margin: 0 0 0.4em 1.8em;
+}
+
+.reveal h1 { font-size: 1.6em; line-height: 1.15; }
+.reveal h2 { font-size: 1.3em; }
+.reveal h3 { font-size: 1.0em; }
+
+.reveal p, .reveal li {
+  font-size: 0.72em;
+  line-height: 1.5;
+  margin-bottom: 0.3em;
+}
+
+.reveal ul, .reveal ol { margin-left: 1.2em; }
+
+/* Dash-style list bullets */
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul > li::before { content: "–  "; color: inherit; }
+
+.reveal a { color: var(--theme-secondary); text-decoration: none; }
+.reveal a:hover { text-decoration: underline; }
+
+/* ────────── Slide base ────────── */
+.reveal .slides section {
+  height: 100%;
+  padding: 0 !important;
+  box-sizing: border-box;
+  text-align: left;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   ORG-RE-REVEAL ADJUSTMENTS
+   ───────────────────────────────────────────────────────────────────── */
+
+.reveal .slides section.slide-light,
+.reveal .slides section.slide-dark,
+.reveal .slides section.slide-theme,
+.reveal .slides section.slide-closing {
+  padding: 44px 56px calc(var(--slide-footer-h) + 24px) !important;
+  box-sizing: border-box;
+}
+
+/* h2 from the * heading replaces the manual <h2> inside .slide-content */
+.reveal .slides section > h2 {
+  margin: 0 0 0.4em 1.8em;
+}
+
+.reveal .slides section.hide-heading > :is(h1, h2, h3, h4, h5, h6):first-child
+{
+    display: none !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────
+   LAYOUT HELPERS
+   ───────────────────────────────────────────────────────────────────── */
+
+.slide-content {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: var(--slide-footer-h);
+  padding: 44px 56px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Two-column layout */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  flex: 1;
+  margin-top: 0.32em;
+}
+.cols.cols-60-40 { grid-template-columns: 3fr 2fr; }
+.cols.cols-40-60 { grid-template-columns: 2fr 3fr; }
+
+.cols3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  flex: 1;
+  margin-top: 0.32em;
+}
+  
+.reveal .col-header {
+  font-size: 1.2em;
+  font-weight: lighter;
+  color: var(--theme-secondary);
+  margin-bottom: 0.32em;
+}
+
+.centered-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80%;
+  gap: 1em;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   FOOTER
+   ───────────────────────────────────────────────────────────────────── */
+.slide-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: var(--slide-footer-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  font-size: 0.38em;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(0,0,0,0.12);
+}
+.slide-footer .footer-left  { opacity: 0.65; }
+.slide-footer .footer-right { opacity: 0.65; font-variant-numeric: tabular-nums; }
+
+/* ─────────────────────────────────────────────────────────────────────
+   LOGOS  (opt-in)
+   Add .has-logo to any <section> to show configured logos.
+   Up to 4 logos are injected as <img class="slide-logo logo-{pos}">
+   elements by logos.js after Reveal.initialize().
+   Logos are hidden on non-.present slides to prevent letterbox bleed.
+
+   Position classes (assigned in order per number of logos):
+     .logo-tr  top-right   (1st logo on all non-title slides)
+     .logo-br  bottom-right
+     .logo-bl  bottom-left
+     .logo-tl  top-left
+
+   Title slide: 1st logo moves to top-left; rest follow the order above
+   starting from top-right.
+   ───────────────────────────────────────────────────────────────────── */
+
+/* Base — all logo positions share these properties */
+.slide-logo {
+  position: absolute;
+  width: var(--logo-w);
+  height: var(--logo-h);
+  object-fit: contain;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Position anchors */
+.slide-logo.logo-tr { top: 38px;   right: 40px; }
+.slide-logo.logo-tl { top: 38px;   left:  40px; }
+.slide-logo.logo-br { bottom: calc(var(--slide-footer-h) + 10px); right: 40px; }
+.slide-logo.logo-bl { bottom: calc(var(--slide-footer-h) + 10px); left:  40px; }
+
+/* Title slide: hide the intitution text label when .has-logo is present */
+.slide-title.has-logo .title-intitution { display: none; }
+
+/* Only render logos on the active slide */
+.reveal .slides section:not(.present) .slide-logo { display: none; }
+
+.has-logo .slide-content { padding-top: 44px; }
+
+/* ─────────────────────────────────────────────────────────────────────
+   POLARITY SYSTEM
+   Add polarity-{variant} to .reveal via theme.js (CONFIG.polarity).
+   .slide sections with no explicit suffix inherit from this.
+   Named variants (slide-dark, slide-light, slide-theme …) are fixed.
+
+   Options: 'dark' | 'light' | 'theme' | 'theme-light'
+   ───────────────────────────────────────────────────────────────────── */
+
+/* --- light — always white --- */
+.reveal.polarity-light .slide {
+  background: var(--ark-white);
+  color: var(--ark-black);
+}
+.reveal.polarity-light .slide h1,
+.reveal.polarity-light .slide h2,
+.reveal.polarity-light .slide h3 { color: var(--ark-black); }
+.reveal.polarity-light .slide .slide-footer {
+  color: var(--ark-black);
+  border-top-color: rgba(0,0,0,0.12);
+}
+.reveal.polarity-light .slide a { color: var(--theme-secondary); }
+
+/* --- dark --- */
+.reveal.polarity-dark .slide {
+  background: var(--ark-dark);
+  color: var(--ark-white);
+}
+.reveal.polarity-dark .slide h1,
+.reveal.polarity-dark .slide h2,
+.reveal.polarity-dark .slide h3 { color: var(--ark-white); }
+.reveal.polarity-dark .slide .slide-footer {
+  color: var(--ark-white);
+  border-top-color: rgba(255,255,255,0.15);
+}
+.reveal.polarity-dark .slide a { color: var(--theme-light); }
+.reveal.polarity-dark .slide pre { background: rgba(255,255,255,0.08); }
+
+/* --- theme — uses --theme-primary (adapts to CONFIG.theme) --- */
+.reveal.polarity-theme .slide {
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+}
+.reveal.polarity-theme .slide h1,
+.reveal.polarity-theme .slide h2,
+.reveal.polarity-theme .slide h3 { color: var(--theme-on-primary); }
+.reveal.polarity-theme .slide .slide-footer {
+  color: var(--theme-on-primary);
+  border-top-color: var(--theme-footer-border-dark);
+}
+.reveal.polarity-theme .slide a { color: var(--theme-light); }
+.reveal.polarity-theme .slide pre { background: rgba(255,255,255,0.08); }
+
+/* --- theme-light — uses --theme-surface (adapts to CONFIG.theme) --- */
+.reveal.polarity-theme-light .slide {
+  background: var(--theme-surface);
+  color: var(--theme-on-surface);
+}
+.reveal.polarity-theme-light .slide h1,
+.reveal.polarity-theme-light .slide h2,
+.reveal.polarity-theme-light .slide h3 { color: var(--theme-on-surface); }
+.reveal.polarity-theme-light .slide .slide-footer {
+  color: var(--theme-on-surface);
+  border-top-color: var(--theme-footer-border-surface);
+}
+.reveal.polarity-theme-light .slide a { color: var(--theme-primary); }
+
+/* ─────────────────────────────────────────────────────────────────────
+   SLIDE TYPE 1: TITLE SLIDE
+   Bottom = --theme-primary · Title box = --theme-light
+   Optional full-bleed image in top 62%
+   ───────────────────────────────────────────────────────────────────── */
+.slide-title {
+  background-color: var(--theme-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-title .title-image {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100%;
+  background-size: cover;
+  background-position: center top;
+}
+
+.slide-title .title-institution {
+  position: absolute;
+  bottom: 18px;
+  right: 50%;
+  font-size: 0.48em;
+  font-weight: regular;
+  color: var(--theme-on-primary);
+  white-space: nowrap;
+}
+
+.slide-title .title-box {
+  position: absolute;
+  top: 24%;
+  left: 56px;
+  right: 0px;
+  /* bottom: 0px; */
+  font-size: 0.64em;
+  width: 62%;
+  color: var(--theme-on-primary);
+  background: color-mix(var(--theme-primary) 70%, transparent);
+  border-radius: 18px;
+  padding: 22px 28px;
+}
+
+.slide-title .title-box h1,
+.slide-title .title-box h2 {
+  padding-left: 18px;
+  font-size: 1.55em;
+  text-align: justify;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.slide-title .title-box div, .slide-title .title-box p {
+  padding-top: 32px;
+  padding-left: 18px;
+}
+
+.slide-title .title-meta {
+  position: absolute;
+  bottom: 54px; left: 78px;
+  padding-left: 32px;
+  font-size: 0.64em;
+  color: var(--theme-light);
+  text-shadow: 1px 1px 2px var(--ark-dark);
+  line-height: 1.6;
+}
+
+/* Particles container — fills the full title slide behind all content.
+   The tsParticles canvas is injected here by particles.js at runtime.
+   z-index 1 ensures it sits above the solid background but below all
+   other positioned children (title-box, logos, text). */
+.slide-title .particles-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+.slide-title .particles-host canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+ 
+/* Ensure title slide children above the particle layer */
+.slide-title .title-image,
+.slide-title .title-school,
+.slide-title .title-box,
+.slide-title .title-meta,
+.slide-title .collab-logos,
+.slide-title .slide-logo { z-index: 5; }
+
+
+/* Collaborating institution logos — lower-right of primary area */
+.slide-title .collab-logos {
+  display: flex;
+  position: absolute;
+  bottom: 54px; right: 248px;
+  gap: 24px;
+  align-items: center;
+  font-size: 0.64em;
+  font-weight: regular;
+  color: var(--theme-on-primary);
+  text-shadow: 1px 1px 2px var(--ark-dark);
+  z-index: 10;
+}
+.slide-title .collab-logos img,
+.slide-title .collab-logos svg {
+  height: 40px; width: auto; max-width: 120px;
+  object-fit: contain; opacity: 0.88;
+}
+.slide-title .collab-logos .collab-logo-color { filter: none; opacity: 1; }
+
+/* ─────────────────────────────────────────────────────────────────────
+   SLIDE TYPE 2: CONTENT — LIGHT (fixed white)
+   ───────────────────────────────────────────────────────────────────── */
+.slide-light {
+  background: var(--ark-white);
+  color: var(--ark-black);
+}
+.slide-light h1, .slide-light h2 { color: var(--ark-black); }
+.slide-light .slide-footer { border-top-color: rgba(0,0,0,0.12); }
+
+/* ─────────────────────────────────────────────────────────────────────
+   SLIDE TYPE 3a: CONTENT — DARK (fixed near-black)
+   ───────────────────────────────────────────────────────────────────── */
+.slide-dark {
+  background: var(--ark-dark);
+  color: var(--ark-white);
+}
+.slide-dark h1, .slide-dark h2, .slide-dark h3 { color: var(--ark-white); }
+.slide-dark .slide-footer { color: var(--ark-white); border-top-color: rgba(255,255,255,0.15); }
+.slide-dark a { color: var(--theme-light); }
+
+/* ─────────────────────────────────────────────────────────────────────
+   SLIDE TYPE 3b: THEMED DARK — background from --theme-primary
+   ───────────────────────────────────────────────────────────────────── */
+.slide-theme {
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+}
+.slide-theme h1, .slide-theme h2, .slide-theme h3 { color: var(--theme-on-primary); }
+.slide-theme .slide-footer {
+  color: var(--theme-on-primary);
+  border-top-color: var(--theme-footer-border-dark);
+}
+.slide-theme a { color: var(--theme-light); }
+
+/* ─────────────────────────────────────────────────────────────────────
+   SLIDE TYPE 4: SECTION DIVIDER — background from --theme-surface
+   ───────────────────────────────────────────────────────────────────── */
+.slide-theme-light {
+  background: var(--theme-surface);
+  color: var(--theme-on-surface);
+}
+.section-chapter {
+  position: absolute;
+  top: 38px; left: 56px;
+  font-size: 0.6em;
+  color: var(--theme-primary);
+}
+
+.slide-theme .section-chapter {
+  color: var(--theme-on-primary);
+}
+
+.section-statement {
+  position: absolute;
+  bottom: 80px; left: 56px; right: 80px;
+  font-size: 1.5em;
+  line-height: 1.25;
+  color: var(--theme-on-surface);
+}
+
+.slide-theme .section-statement {
+  color: var(--theme-on-primary);
+}
+
+.slide-theme .section-chapter {
+  color: var(--theme-on-primary);
+}
+
+.slide-theme-light .slide-footer {
+  color: var(--theme-on-surface);
+  border-top-color: var(--theme-footer-border-surface);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   SLIDE TYPE 5: CLOSING — background from --theme-primary
+   ───────────────────────────────────────────────────────────────────── */
+.slide-closing {
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+}
+.slide-closing .closing-inner { padding: 16px 128px; width: 100%; }
+.slide-closing h1 { font-size: 1.5em; color: var(--theme-on-primary); margin-bottom: 0.6em; }
+.slide-closing .closing-contact,
+.slide-closing .closing-contact p { font-size: 0.84em; padding: 16px 16px; color: var(--theme-light); line-height: 2; display inline; }
+.slide-closing .slide-footer {
+  color: var(--theme-on-primary);
+  border-top-color: var(--theme-footer-border-dark);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   PRINT / PDF EXPORT  (?print-pdf)
+   ───────────────────────────────────────────────────────────────────── */
+@media print {
+  @page { margin: 0; }
+}
+
+.print-pdf .reveal .slides section {
+  padding: 32px 0 calc(var(--slide-footer-h) + 24px) !important;
+  box-sizing: border-box;
+}
+
+.print-pdf .reveal .slides section > *:not(.slide-footer):not(.slide-logo) {
+  margin-left: 48px !important;
+  margin-right: 48px !important;
+}
+
+.print-pdf .reveal .slides section > h1,
+.print-pdf .reveal .slides section > h2,
+.print-pdf .reveal .slides section > h3,
+.print-pdf .reveal .slides section > h4 {
+  margin-top: 0.6em !important;
+}
+
+.print-pdf .reveal .slides section.slide-title {
+  padding: 0 !important;
+}
+
+.print-pdf .reveal .slides section.slide-title > * {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.print-pdf .reveal .slides section.slide-title .title-image,
+.print-pdf .reveal .slides section.slide-title .title-image img {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.print-pdf .slide-footer {
+  padding: 0 48px;
+}
+
+.print-pdf .slide-logo.logo-tr { top: 16px;  right: 24px; }
+.print-pdf .slide-logo.logo-tl { top: 16px;  left:  24px; }
+.print-pdf .slide-logo.logo-br { bottom: calc(var(--slide-footer-h) + 8px); right: 24px; }
+.print-pdf .slide-logo.logo-bl { bottom: calc(var(--slide-footer-h) + 8px); left:  24px; }
+
+/* ─────────────────────────────────────────────────────────────────────
+   UTILITY CLASSES
+   ───────────────────────────────────────────────────────────────────── */
+
+.accent     { color: var(--theme-light); }   /* theme-adaptive accent     */
+.ark-blue   { color: var(--ark-blue);   }    /* phd-ark blue   #5F8AF7    */
+.ark-yellow { color: var(--ark-yellow); }    /* phd-ark yellow #FDB760    */
+.ark-green  { color: var(--ark-green);  }    /* phd-ark green  #00AF87    */
+.ark-red    { color: var(--ark-red);    }    /* phd-ark red    #D7005F    */
+.ark-purple { color: var(--ark-purple); }    /* phd-ark purple #8787FF    */
+.ark-teal   { color: var(--ark-teal);   }    /* phd-ark teal   #4DB5BD    */
+
+.res-block { display: inline-block; margin-right: 32px; margin-bottom: 16px; margin-top: 1em; font: inherit;}
+.res-num, .res-num p { font-size: 1.24em; margin-bottom: 0 !important; line-height: 1; color: var(--theme-light); }
+.res-label, .res-label p { font-size: 0.84em; opacity: 0.8; line-height: 1; margin: 0; padding: 0;}
+
+
+.reveal code {
+  font-family: 'Fira Code', 'Menlo', 'Consolas', 'Monaco', 'Liberation Mono', 'Lucida Console', monospace;
+  font-size: 0.92em;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.reveal pre {
+  font-family: 'Fira Code', 'Menlo', 'Consolas', 'Monaco', 'Liberation Mono', 'Lucida Console', monospace;
+  font-size: 0.55em;
+  background: rgba(0,0,0,0.07);
+  padding: 16px 20px;
+  border-radius: 4px;
+  box-shadow: none;
+  width: 100%;
+  margin: 0.4em 0;
+}
+.slide-dark pre, .slide-theme pre, .slide-closing pre { background: rgba(255,255,255,0.08); }
+
+blockquote {
+  border-left: 4px solid var(--theme-light);
+  padding: 8px 20px;
+  margin: 0.5em 0;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.small   { font-size: 0.55em; opacity: 0.75; }
+.caption { font-size: 0.45em; opacity: 0.6; margin-top: 6px; }
+
+/* Reveal.js controls */
+.reveal .controls { color: var(--theme-secondary); }
+
+/* Progress bar — gradient sweeps full viewport width via background-attachment: fixed */
+.reveal .progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.reveal .progress span {
+  background: var(--progress-gradient);
+  background-size: 100vw 100%;
+  background-attachment: fixed;
+}
+
+
+/* Figure placeholder */
+.figure-box {
+  flex: 1;
+  color: var(--theme-on-primary);
+  background: color-mix(in oklab, var(--theme-primary), transparent 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 0.82em;
+}
+
+.figure-box p:not(.caption) {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 0.82em;
+}
+
+.slide-dark .figure-box,
+.slide-theme .figure-box {
+    background: color-mix(in oklab, var(--theme-primary), white 10%);
+}
+
+/* Light backgrounds — darken slightly */
+.slide-light pre,
+.slide-light code,
+.reveal.polarity-light .slide pre,
+.reveal.polarity-light .slide code {
+  background: color-mix(in oklab, var(--theme-primary), transparent 70%);
+  color: var(--ark-white);
+  border-radius: 6px;
+}
+
+/* Dark backgrounds — lighten clearly */
+.slide-dark code,
+.slide-theme code,
+.slide-title code,
+.slide-closing code,
+.reveal.polarity-dark .slide code,
+.reveal.polarity-theme .slide code {
+  background: color-mix(in oklab, var(--theme-primary), white 20%);
+  color: var(--ark-white);
+  border-radius: 6px;
+}
+
+/* Surface backgrounds (section dividers, theme-light polarity) */
+.slide-theme-light code,
+.reveal.polarity-theme-light .slide code {
+  background: color-mix(in oklab, var(--theme-primary), transparent 80%);
+  color: var(--theme-on-surface);
+  border-radius: 6px;
+}

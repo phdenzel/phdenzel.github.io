@@ -1,0 +1,4 @@
+/* zhaw progress */
+.reveal.progress-zhaw {
+  --progress-gradient: linear-gradient(to right, #05366C, #9ADCF6, #FFFFFF);
+}
