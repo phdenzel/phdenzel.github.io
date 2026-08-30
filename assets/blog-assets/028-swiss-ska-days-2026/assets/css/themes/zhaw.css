@@ -1,0 +1,11 @@
+/* zhaw theme */
+.reveal.theme-zhaw {
+  --theme-primary:              #05366C;
+  --theme-secondary:            #0064A6;
+  --theme-light:                #9ADCF6;
+  --theme-surface:              #9ADCF6;
+  --theme-on-primary:           #FFFFFF;
+  --theme-on-surface:           #000000;
+  --theme-footer-border-dark:   rgba(255,255,255,0.15);
+  --theme-footer-border-surface:rgba(0,0,0,0.10);
+}

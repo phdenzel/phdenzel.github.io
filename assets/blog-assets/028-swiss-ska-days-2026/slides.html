@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Highlights from the AASKAII chapter</title>
+<meta name="author" content="Philipp Denzel"/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="assets/css/phd-ark.css" id="theme"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/monokai.css"/>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/progress/phd-ark.css">
+<link rel="stylesheet" href="assets/css/phd-ark.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" class="slide-title has-logo">
+<div class="title-image">
+<img class="title-image" src="assets/imgs/SARAO_Heywood_etal_Munoz-Mateos.png">
+</div>
+<div class="title-box">
+<h1>Highlights from the AASKAII chapter</h1>
+<h2><i>"The Role of Artificial Intelligence in the SKA Era"</i></h2>
+<div><span data-config="collaborators"></span></div>
+<div><span data-config="addresses"></span></div>
+<div><span data-config="location"></span></div>
+</div>
+<div class="title-meta">
+<span data-config="institution"></span>&nbsp;|&nbsp;<span data-config="department"></span><br>
+2026-08-31 &nbsp;|&nbsp; Philipp Denzel
+</div>
+<div class="collab-logos">
+<!-- <img src="assets/logos/armasuisse-logo-color.svg" alt="armasuisse"><span>Armasuisse CYD campus</span><br> -->
+<!-- <img src="assets/logos/uzh-logo-white.svg" alt="UZH"><span></span><br> -->
+<!-- <img src="assets/logos/eth-logo-white.svg" alt="ETH"><span></span><br> -->
+</div>
+<a class="title-qr" id="title-qrcode" href="https://www.skao.int/sites/default/files/documents/Denzel01.pdf" target="_blank" rel="noopener noreferrer" title="Open the chapter PDF"></a>
+<a class="title-qr-label" href="https://www.skao.int/sites/default/files/documents/Denzel01.pdf">AASKAII/Denzel01</a>
+<div class="particles-host" id="phd-ark-particles"></div>
+</section>
+<script>
+  REVEALJS_VERSION = '5.2.1';
+
+  Object.assign(CONFIG, {
+    email:         'denp@zhaw.ch',
+    location:      'Swiss SKA Days 2026, Neuchâtel',
+    project:       'AASKAII/Denzel et al.',
+    collaborators: [
+      'Philipp Denzel$^1$',
+      /* 'Daniel Barco$^1$', */
+      /* 'Marc Stadelmann$^1$', */
+      /* 'Morris Ohrnberger$^1$', */
+      /* 'Yago Lizarribar Carrillo$^2$',  */
+      /* '<br>Gérôme Bovet$^2$', */
+      /* 'Michele Bianco$^4$', */
+      /* 'Prasenjit Saha$^5$', */
+      'Frank-Peter Schilling$^1$',
+      /* 'Jasmia Bogojeska$^1$', */
+      'Elena Gavagnin$^{1,2}$',
+    ],
+
+    addresses: [
+      "$^1$Centre for Artificial Intelligence, ZHAW, Winterthur",
+      "<br>$^2$Institute of Business Information Technology, ZHAW, Winterthur"
+      /* "<br>$^3$Cyber-Defence Campus, armasuisse S+T, Thun", */
+      /* "<br>$^4$Institute for Particle Physics & Astrophysics, ETHZ, Zurich" */
+      /* "<br>$^5$Department of Astrophysics, UZH, Zurich" */
+    ],
+
+    logos: [
+      'assets/logos/zhaw-logo*.svg',
+      'assets/logos/skach-logo*.svg',
+      'assets/logos/skao-logo*.svg',
+      /* 'assets/logos/phd-ark-logo*.svg', */
+    ],
+    theme: 'skao',
+    progressGradient: 'skao',
+ });
+
+ CONFIG.particles.enabled = true;
+
+</script>
+<section>
+<section id="slide-chapter" class="slide-theme has-logo">
+<h2 id="chapter">The chapter summary</h2>
+<div class="cols" id="orgdb08af7">
+<div class="col" id="org42261e3">
+<p class="col-header">
+<b>Content</b>
+</p>
+<ul>
+<li>Chapter (Methods and Techniques) in <a href="https://www.skao.int/en/science-users/aaskaii">AASKAII</a> <br>
+<i>Advancing Astrophysics with the SKA &ndash; II</i></li>
+<li>Overview of AI applications for the SKAO</li>
+<li>Six scientific problem areas, each mapped onto AI-based remedies</li>
+<li>From current problem to future directions</li>
+
+</ul>
+
+</div>
+
+<div class="col" id="orgc4c446f">
+<p class="col-header">
+<b>Message</b>
+</p>
+
+<p class="accent">
+<i>"AI is not only an automation tool for coping with scale.</i> <br />
+<i>It is a catalyst for discovery."</i>
+</p>
+
+<p>
+<b>Operational necessity</b> &mdash; real-time triage, faint signals under extreme compression, calibration under time-variable systematics
+</p>
+
+<p>
+<b>Scientific leverage</b> &mdash; non-Gaussian information, accelerated forward modelling, uncertainty-aware field-level inference
+</p>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-problem-areas" class="slide-theme">
+<h2 id="problem-areas">Problems with traditional solutions</h2>
+<ul>
+<li><b>Imaging &amp; sky simulations</b> &mdash; CLEAN scales poorly, needs manual convergence, no calibrated confidence</li>
+<li><b>Epoch of Reionization / 21-cm</b> &mdash; foregrounds 4–5 orders brighter; robustness bought with sensitivity</li>
+<li><b>Radio galaxies</b> &mdash; PyBDSF/Aegean assume fixed morphology, break on multi-component and rare sources</li>
+<li><b>Pulsars &amp; transients</b> &mdash; RFI, rare-event imbalance, real-time latency</li>
+<li><b>Cosmic magnetism</b> &mdash; faint Stokes V and RM signals under instrumental artifacts</li>
+<li><b>Gravitational lensing</b> &mdash; thousands of radio lenses expected; radio AI work still scarce vs. optical</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-arxiv-trend" class="slide-theme">
+<h2 id="arxiv-trend">AI arrived between CERN's first data and SKAO's</h2>
+<div class="figure-box" id="orgf509b87">
+
+<div id="org2c69a73" class="figure">
+<p><img src="./assets/imgs/arxiv_ml_trend.png" alt="arxiv_ml_trend.png" width="88%" />
+</p>
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-cern-lessons" class="slide-theme">
+<h2 id="cern-lessons">What CERN teaches us</h2>
+<div class="cols" id="orgc788cb9">
+<div class="col" id="org3bc09b0">
+<p class="col-header">
+<b>AI for mitigating the data deluge</b>
+</p>
+<ul>
+<li>A global federated computing fabric planned a decade before first light &mdash; WLCG: ~1.4 M cores, 1.5 EB, 170+ sites. <b>SRCNet is the analogue.</b></li>
+<li>A shared software stack and a real open-data and reproducibility culture</li>
+
+</ul>
+
+<p class="col-header">
+<b>Lessons not yet in focus</b>
+</p>
+<ul>
+<li>CERN <b>retrofitted</b> ML into the system design</li>
+<li>SKAO can be <b>AI-native at design time</b> &mdash; learned triage in the SDP, specified now, not 2040</li>
+
+</ul>
+
+</div>
+
+<div class="col" id="orgf05ad3a">
+<div class="figure-box" id="org0884ce0">
+
+<div id="orgefac31c" class="figure">
+<p><img src="./assets/imgs/cern_ml_lag.png" alt="cern_ml_lag.png" width="100%" />
+</p>
+</div>
+
+</div>
+
+<p class="small">
+The LHC trigger keeps roughly <b>1 event in 20 000</b>. Everything else is discarded, permanently, by cuts hand-designed in the 2000s.
+</p>
+
+<ul>
+<li>But: an AI trigger that discards data must be uncertainty-aware and auditable, or the "unknown unknowns" go first</li>
+
+</ul>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-swiss-stake" class="slide-theme">
+<h2 id="swiss-stake">The Swiss strengths</h2>
+<div class="cols" id="org35863ce">
+<div class="col" id="orgcbbf24c">
+<div class="res-block" id="orgb5a54ba">
+<div class="res-num" id="org8f25c0e">
+<p>
+1st
+</p>
+
+</div>
+<div class="res-label" id="orgb1a3f40">
+<p>
+SKA+AI papers per capita
+</p>
+
+</div>
+
+</div>
+
+<div class="res-block" id="orgaa79630">
+<div class="res-num" id="orga248812">
+<p>
+9
+</p>
+
+</div>
+<div class="res-label" id="org9445814">
+<p>
+SKACH institutions
+</p>
+
+</div>
+
+</div>
+
+<div class="res-block" id="org2ad1a42">
+<div class="res-num" id="orge0dd3be">
+<p>
+2nd
+</p>
+
+</div>
+<div class="res-label" id="org47ca2c8">
+<p>
+SKA+AI papers per institution with A&amp;A programme
+</p>
+
+</div>
+
+</div>
+
+<p class="small">
+Member since Jan 2022 · ~100 people · contributions concentrated in <b>science with AI, the software and data layer</b> (Karabo, SDP, SRCNet)
+</p>
+
+</div>
+
+<div class="col" id="org0f3cb28">
+<div class="figure-box" id="org576b38d">
+
+<div id="org7e7a238" class="figure">
+<p><img src="./assets/imgs/swiss_ska_ai_dumbbell.png" alt="swiss_ska_ai_dumbbell.png" width="92%" />
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-take-home" class="slide-theme has-logo">
+<h2 id="take-home">Take-home message</h2>
+<ol>
+<li>AI is a <b>prerequisite</b> for SKA-scale science, not an optimization.</li>
+<li>Unlike CERN, we get to design for it from the start &mdash; so the burden shifts to <b>explainability, uncertainty quantification and MLOps, now</b>!</li>
+<li>Switzerland concentrates talent for AI and the software layer.</li>
+
+</ol>
+</section>
+</section>
+<section>
+<section id="slide-qr-code" class="slide-theme has-logo">
+<h2 id="qr-code">Slides</h2>
+<div class="centered-col" id="org7f6260a">
+<p class="col-header" style="margin: 0;">
+<b>Slides (online version)</b>
+</p>
+
+<div id="qrcode" style="background: white; padding: 16px; border-radius: 8px; margin: 0 auto;" class="div">
+
+</div>
+
+
+<p style="text-align: center; opacity: 0.6;">
+on <a href="https://phdenzel.github.io/assets/blog-assets/028-swiss-ska-days-2026/slides.html" style="text-align: center; opacity: 0.6;">phdenzel.github.io</a>
+</p>
+
+</div>
+
+
+<script>
+new QRCode(document.getElementById("qrcode"), {
+text: "https://phdenzel.github.io/assets/blog-assets/028-swiss-ska-days-2026/slides.html",
+width: 320,
+height: 320,
+colorDark: "#000000",
+colorLight: "#ffffff",
+correctLevel: QRCode.CorrectLevel.H
+});
+</script>
+</section>
+</section>
+<section>
+<section id="slide-contact" class="slide-closing">
+<h2 id="contact">Contact</h2>
+<div class="closing-inner" id="orgb717fb8">
+<div class="cols" id="org85487ce">
+<div class="col" id="org1805713">
+<div class="closing-contact" id="orgfd56f11">
+<strong><span data-config="presenter"></span></strong><br>
+<span data-config="department"></span>, <span data-config="institution"></span><br>
+Technikumstrasse 71, Winterthur 8400<br>
+<a data-config-href="email" style="color:var(--theme-light);"><span data-config="email"></span></a>
+
+<div id="org95cb5ee" class="figure">
+<p><img src="./assets/imgs/contact_qr.png" alt="contact_qr.png" width="200px" height="200px" />
+</p>
+</div>
+
+</div>
+
+</div>
+<div class="col" id="orgf6ac0ee">
+
+<div id="orgf566501" class="figure">
+<p><img src="./assets/imgs/portrait.jpg" alt="portrait.jpg" width="150px" height="150px" style="border-radius:150px; object-fit: cover;" />
+</p>
+</div>
+
+<div id="orgd599225" class="figure">
+<p><img src="https://skach.org/wp-content/uploads/2025/10/ZHAW-1-1000x753.jpg" alt="ZHAW-1-1000x753.jpg" width="300px" height="250px" style="border-radius:10px; object-fit: cover;" />
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+</div>
+</div>
+<script src="assets/js/theme.js"></script> <script src="assets/js/footer.js"></script> <script src="assets/js/logos.js"></script> <script src="assets/js/title-qr.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/search/search.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+controls: true,
+progress: true,
+history: false,
+center: true,
+slideNumber: 'c',
+rollingLinks: false,
+keyboard: true,
+mouseWheel: false,
+fragmentInURL: false,
+hashOneBasedIndex: false,
+pdfSeparateFragments: true,
+overview: true,
+width: 1280,
+height: 720,
+margin: 0.00,
+minScale: 0.20,
+maxScale: 2.00,
+
+transition: 'none',
+transitionSpeed: 'fast',
+hash: true, slideNumber: false, navigationMode: 'linear', controlsTutorial: false, backgroundTransition: 'none', center: false, mathjax3: { mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } }, markdown: { smartypants: true },
+
+// Plugins with reveal.js 4.x and later
+plugins: [ RevealHighlight, RevealMarkdown, RevealSearch, RevealNotes, RevealMath ],
+
+// Optional libraries used to extend reveal.js
+dependencies: [
+]
+
+});
+</script>
+<script src="assets/js/particles.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* neon theme */
+.reveal.theme-neon {
+  --theme-primary:              #262E4C;
+  --theme-secondary:            #9964B4;
+  --theme-light:                #FF3CAC;
+  --theme-surface:              #5F8AF7;
+  --theme-on-primary:           #FFFFFF;
+  --theme-on-surface:           #FFFFFF;
+  --theme-footer-border-dark:   rgba(255,255,255,0.15);
+  --theme-footer-border-surface:rgba(255,255,255,0.15);
+}
