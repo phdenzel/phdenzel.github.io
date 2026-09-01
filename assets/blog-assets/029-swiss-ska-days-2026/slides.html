@@ -87,9 +87,9 @@
 <section>
 <section id="slide-why-visibility" class="slide-theme">
 <h2 id="why-visibility">Why act in visibility space?</h2>
-<div class="cols" id="orgd6c23a9">
-<div class="col" id="org50219a8">
-<div class="dense" id="org744e7a1">
+<div class="cols" id="org4b7383f">
+<div class="col" id="orgf222886">
+<div class="dense" id="org8b7672e">
 <p class="col-header">
 <b>The sampling problem</b>
 </p>
@@ -137,10 +137,10 @@ Every method closes the gap with a <b>prior</b>
 
 </div>
 
-<div class="col" id="org01567b5">
-<div class="figure-box" id="orgd07b223">
+<div class="col" id="org529c5a6">
+<div class="figure-box" id="orgf7a3dec">
 
-<div id="orgf963752" class="figure">
+<div id="org74d2aca" class="figure">
 <p><img src="./assets/imgs/deep_uv_oskar.png" alt="deep_uv_oskar.png" width="470px" />
 </p>
 <p><span class="figure-number">Figure 1: </span>OSKAR, <b>24 h</b> observation of the same sky. Left: SKA-Mid-<b>AA1</b>, 36 baselines. Right: <b>AA4</b>, 19,503 baselines. Top: \((u,v)\) coverage; bottom: the resulting dirty image.</p>
@@ -156,12 +156,12 @@ Every method closes the gap with a <b>prior</b>
 <section>
 <section id="slide-related-work" class="slide-theme has-logo">
 <h2 id="related-work">Previous work</h2>
-<div class="cols" id="org9c1f03a">
-<div class="col" id="orge1c101a">
+<div class="cols" id="org0a31073">
+<div class="col" id="orgcd85468">
 <p class="col-header">
 <b><i>radionets</i></b>
 </p>
-<div class="dense" id="org3d06176">
+<div class="dense" id="org353d56f">
 <p>
 (Schmidt+22, Fröse+26)  &mdash; the only close precedent:
 </p>
@@ -181,16 +181,16 @@ Every method closes the gap with a <b>prior</b>
 
 </div>
 
-<div class="figure-box" id="orga86b359">
+<div class="figure-box" id="orgef224ea">
 
-<div id="org97d12b7" class="figure">
+<div id="orgce5059c" class="figure">
 <p><img src="./assets/imgs/radionets.jpg" alt="radionets.jpg" height="200px" />
 </p>
 </div>
 
 </div>
 
-<div class="dense" id="org7afbfa6">
+<div class="dense" id="orgdc66315">
 <p class="small">
 radionets approach: masked <b>amplitude</b> (top) and <b>phase</b> (bottom) of one <i>finished</i> \((u,v)\) plane in &rarr; dense amplitude and phase out, then an inverse FT to the image. <b>8 residual blocks</b>, super-resolution CNN.
 </p>
@@ -200,7 +200,7 @@ radionets approach: masked <b>amplitude</b> (top) and <b>phase</b> (bottom) of o
 </div>
 
 
-<div class="col" id="orge561de1">
+<div class="col" id="org33c4c37">
 <p class="col-header">
 <i>MSc thesis by Essahaty</i>
 </p>
@@ -213,7 +213,7 @@ radionets approach: masked <b>amplitude</b> (top) and <b>phase</b> (bottom) of o
 </p>
 
 
-<div id="orgfdf34bb" class="figure">
+<div id="org59290e1" class="figure">
 <p><img src="./assets/imgs/thamena.png" alt="thamena.png" width="150px" height="150px" style="margin-left: 100px; border-radius: 150px; object-fit: cover;" />
 </p>
 </div>
@@ -231,9 +231,9 @@ Supervised by Philipp Denzel (ZHAW) and Bing Xue (VUW).
 <section>
 <section id="slide-visibility-data" class="slide-theme">
 <h2 id="visibility-data">Visibilities are large</h2>
-<div class="cols" id="org51019fe">
-<div class="col" id="org712dd33">
-<div class="dense" id="orgefacb0b">
+<div class="cols" id="org2b98158">
+<div class="col" id="org7ab00c7">
+<div class="dense" id="org50f841e">
 <p class="col-header">
 <b>Visibility tensor</b>
 </p>
@@ -319,17 +319,17 @@ At <code>complex64</code>, scaling the baseline axis only ($T$=3600, $F$=64, $P$
 
 </div>
 
-<div class="col" id="org026c552">
-<div class="figure-box" id="org7310f45">
+<div class="col" id="org8d87ab9">
+<div class="figure-box" id="org67f1ca7">
 
-<div id="org0089348" class="figure">
+<div id="org3236eae" class="figure">
 <p><img src="./assets/imgs/uv_coverage_growth.png" alt="uv_coverage_growth.png" height="500px" />
 </p>
 </div>
 
 </div>
 
-<div class="dense" id="orgba121dc">
+<div class="dense" id="org3042f6d">
 <p class="small">
 An SKA-Low AA2 simulation, 1 &rarr; 449 windows (2h): the sidelobes fall away as the Earth turns.
 </p>
@@ -344,9 +344,9 @@ An SKA-Low AA2 simulation, 1 &rarr; 449 windows (2h): the sidelobes fall away as
 <section>
 <section id="slide-task-design" class="slide-theme">
 <h3 id="task-design">How we posed the task</h3>
-<div class="cols" id="orgfeaa0a7">
-<div class="col" id="orged6c6ed">
-<div class="dense" id="org6ddeb9c">
+<div class="cols" id="org11fbbd3">
+<div class="col" id="org457b516">
+<div class="dense" id="org0e6566e">
 <p class="col-header" style="margin-top: 100px;">
 <b>Three problem formulations</b>
 </p>
@@ -366,8 +366,8 @@ All three are <b>3-D</b> by construction: two \((u,v)\) axes plus time.
 
 </div>
 
-<div class="col" id="org10aef9f">
-<div class="dense" id="org8edc754">
+<div class="col" id="org7c857cd">
+<div class="dense" id="org2fcafa1">
 <p class="col-header">
 <b>Four architectures compared</b>
 </p>
@@ -407,9 +407,9 @@ All three are <b>3-D</b> by construction: two \((u,v)\) axes plus time.
 <section>
 <section id="slide-deep_uv_sims" class="slide-theme">
 <h2 id="deep_uv_sims">Basic SKA-Low AA2 GLEAM-like simulations</h2>
-<div class="figure-box" id="org767400b">
+<div class="figure-box" id="orge3186a9">
 
-<div id="org0ab7076" class="figure">
+<div id="org00a74d9" class="figure">
 <p><img src="./assets/imgs/deep_uv_catalogue.png" alt="deep_uv_catalogue.png" height="240px" />
 </p>
 <p><span class="figure-number">Figure 2: </span><b>Synthetic catalogue</b>: GLEAM-like flux and spectral-index distributions.</p>
@@ -417,9 +417,9 @@ All three are <b>3-D</b> by construction: two \((u,v)\) axes plus time.
 
 </div>
 
-<div class="figure-box" id="org3028e6b">
+<div class="figure-box" id="org8d4fe2b">
 
-<div id="orgd010417" class="figure">
+<div id="org5e6f089" class="figure">
 <p><img src="./assets/imgs/deep_uv_fov.png" alt="deep_uv_fov.png" height="240px" />
 </p>
 <p><span class="figure-number">Figure 3: </span>One realisation &mdash; 5° field at 200 MHz, per-source spectral profile, and the Faraday-rotated Q/U.</p>
@@ -431,8 +431,8 @@ All three are <b>3-D</b> by construction: two \((u,v)\) axes plus time.
 <section>
 <section id="slide-deep_uv_experiments" class="slide-theme">
 <h3 id="deep_uv_experiments">Polarization model</h3>
-<div class="cols" id="org53e941c">
-<div class="col" id="org9eac19d">
+<div class="cols" id="org6baab60">
+<div class="col" id="org1d8fb81">
 <p>
 <b>Simple model (intrinsic + galactic components)</b>
 \[ P(\lambda^2) = p_0\times I\times\exp{\left( 2i (\chi_0 + \phi_\text{RM}\lambda^2) \right)} \times \mathcal{D}(\lambda^2) \]
@@ -456,14 +456,14 @@ The Q and U terms are the real and imaginary parts of \(P(\lambda^2)\). The V te
 
 </div>
 
-<div class="col" id="orgc6b156a">
+<div class="col" id="orged24b8f">
 <p>
 
 </p>
 
-<div class="figure-box" id="org62ced92">
+<div class="figure-box" id="orgc487f1a">
 
-<div id="org65135a3" class="figure">
+<div id="orgcbeafc7" class="figure">
 <p><img src="./assets/imgs/deep_uv_faraday.png" alt="deep_uv_faraday.png" width="750px" />
 </p>
 <p><span class="figure-number">Figure 4: </span>Galactic Faraday Rotation by <a href="https://www.aanda.org/articles/aa/abs/2022/01/aa40486-21/aa40486-21.html">Hutschenreuter+20</a>.</p>
@@ -479,8 +479,8 @@ The Q and U terms are the real and imaginary parts of \(P(\lambda^2)\). The V te
 <section>
 <section id="slide-metric-gap" class="slide-theme">
 <h2 id="metric-gap">A metric gap</h2>
-<div class="cols" id="org7278305">
-<div class="col" id="orgd5289af">
+<div class="cols" id="orgd73443e">
+<div class="col" id="org5280519">
 <p class="small">
 <b>200 simulations, centred sources, 50 epochs</b>
 </p>
@@ -583,10 +583,10 @@ The U-Net won every metric while reconstructing <b>almost nothing</b>.
 
 </div>
 
-<div class="col" id="org5e2401d">
-<div class="figure-box" id="orgd833917">
+<div class="col" id="org95fac58">
+<div class="figure-box" id="org27124d1">
 
-<div id="org14cea7d" class="figure">
+<div id="orgbd59384" class="figure">
 <p><img src="./assets/imgs/fig_metric_trap.png" alt="fig_metric_trap.png" width="68%" />
 </p>
 </div>
@@ -605,9 +605,9 @@ Reconstruction (left) vs. truth (right): patch ViT, slice ViT, U-Net.
 <section>
 <section id="slide-inductive-bias" class="slide-theme">
 <h2 id="inductive-bias">Inductive bias must match the physics</h2>
-<div class="figure-box" id="org9278f3c">
+<div class="figure-box" id="orge12a7db">
 
-<div id="orgcaf51db" class="figure">
+<div id="org44a542d" class="figure">
 <p><img src="./assets/imgs/fig_inductive_bias.png" alt="fig_inductive_bias.png" width="74%" />
 </p>
 </div>
@@ -629,9 +629,9 @@ Predicted centre slices in the <i>u-v</i> plane. Left: patch ViT. Centre: slice 
 <section>
 <section id="slide-physics-in-data" class="slide-theme">
 <h2 id="physics-in-data">Representations are important: learning latents</h2>
-<div class="cols" id="orga583b46">
-<div class="col" id="orgdaf0c8d">
-<div class="dense" id="org7b1726d">
+<div class="cols" id="org6739d18">
+<div class="col" id="orgcc64181">
+<div class="dense" id="org05fe00e">
 <p class="small">
 <b>Latent compression (200 epochs)</b>
 </p>
@@ -690,17 +690,17 @@ Predicted centre slices in the <i>u-v</i> plane. Left: patch ViT. Centre: slice 
 
 </div>
 
-<div class="col" id="orga6b98d3">
-<div class="figure-box" id="orgd28c747">
+<div class="col" id="org0a983aa">
+<div class="figure-box" id="org681c532">
 
-<div id="orgeae8910" class="figure">
+<div id="org274c54a" class="figure">
 <p><img src="./assets/imgs/deep_uv_preliminaries.png" alt="deep_uv_preliminaries.png" width="100%" />
 </p>
 </div>
 
 </div>
 
-<div class="dense" id="orgb9eadce">
+<div class="dense" id="orgacbe494">
 <p class="small">
 Latent <i>forecasting</i> still has problems &mdash; the learning
 objective splits the visibility into amplitude and phase, where
@@ -718,8 +718,8 @@ positional information.
 <section>
 <section id="slide-lessons-learned" class="slide-theme">
 <h2 id="lessons-learned">Lessons learned</h2>
-<div class="cols" id="orgfaf4aa8">
-<div class="col" id="orgc1ce8ee">
+<div class="cols" id="org9346487">
+<div class="col" id="org26db5d4">
 <p>
 <b>"Physics-informed" design</b>
 </p>
@@ -735,7 +735,7 @@ generic MSE doesn't work, scaled residuals yield better results</li>
 
 </div>
 
-<div class="col" id="org6514156">
+<div class="col" id="org5851625">
 <p>
 <b>Challenge</b>
 </p>
@@ -753,7 +753,7 @@ Compression is necessary to make AA* and AA4 feasible</li>
 <section>
 <section id="slide-basis-transformations" class="slide-theme">
 <h2 id="basis-transformations">Compression &mdash; measured, axis by axis</h2>
-<div class="dense" id="org9e58d28">
+<div class="dense" id="org59ebb1d">
 <ul>
 <li><b>Time</b> &mdash; Chebyshev, our best axis</li>
 <li><b>Frequency</b> &mdash; compression &times;2 but larger residual</li>
@@ -762,9 +762,9 @@ Compression is necessary to make AA* and AA4 feasible</li>
 
 </div>
 
-<div class="figure-box" id="orgf883576">
+<div class="figure-box" id="orgd5ad881">
 
-<div id="org31b5334" class="figure">
+<div id="org121f624" class="figure">
 <p><img src="./assets/imgs/compression_axes.png" alt="compression_axes.png" width="88%" />
 </p>
 </div>
@@ -779,9 +779,9 @@ Time \(\times\) frequency: $&asymp;$*13&times;* at $W$=256. The baseline axis gi
 <section>
 <section id="slide-dc-ae" class="slide-theme">
 <h2 id="dc-ae">Deep compression</h2>
-<div class="cols" id="org2ae9cdc">
-<div class="col" id="org47839f8">
-<div class="dense" id="org118f9ed">
+<div class="cols" id="org0ae336d">
+<div class="col" id="org97a507d">
+<div class="dense" id="orgf517b66">
 <p class="col-header">
 Deep Compression Autoencoder
 </p>
@@ -803,17 +803,17 @@ Deep Compression Autoencoder
 
 </div>
 
-<div class="col" id="orgc9d5f98">
-<div class="figure-box" id="org2014a18">
+<div class="col" id="orgdfc687b">
+<div class="figure-box" id="orgfc682df">
 
-<div id="org041e6b5" class="figure">
+<div id="org3643d03" class="figure">
 <p><img src="./assets/imgs/dc_ae_residual_autoencoding.png" alt="dc_ae_residual_autoencoding.png" width="100%" />
 </p>
 </div>
 
 </div>
 
-<div class="dense" id="org0e8c830">
+<div class="dense" id="orgd5ae095">
 <p class="small">
 <b>Residual autoencoding</b> (Chen+25, Fig. 4). A <i>non-parametric</i> space-to-channel shortcut is added around every down- and upsample block, so the learned module only has to fit the <b>residual</b>: \(H\times W\times C \rightarrow \frac{H}{2}\times\frac{W}{2}\times 4C\), channel-averaged back to \(2C\). Nothing is discarded &mdash; resolution is <i>traded for channels</i>.
 </p>
@@ -847,7 +847,7 @@ Next: phase-aware objectives \(\cdot\) deep compression autoencoders \(\cdot\) l
 <section>
 <section id="slide-qr-code" class="slide-theme has-logo">
 <h2 id="qr-code">Slides</h2>
-<div class="centered-col" id="orgeebcaa2">
+<div class="centered-col" id="orga163a76">
 <p class="col-header" style="margin: 0;">
 <b>Slides (online version)</b>
 </p>
@@ -866,7 +866,7 @@ on <a href="https://phdenzel.github.io/assets/blog-assets/029-deep-learning-in-v
 
 <script>
 new QRCode(document.getElementById("qrcode"), {
-text: "https://phdenzel.github.io/assets/blog-assets/029-deep-learning-in-visibility-space/slides.html",
+text: "https://phdenzel.github.io/assets/blog-assets/029-swiss-ska-days-2026/slides.html",
 width: 320,
 height: 320,
 colorDark: "#000000",
@@ -879,16 +879,16 @@ correctLevel: QRCode.CorrectLevel.H
 <section>
 <section id="slide-contact" class="slide-closing">
 <h2 id="contact">Contact</h2>
-<div class="closing-inner" id="org0e0b011">
-<div class="cols" id="orgfee9e59">
-<div class="col" id="org0a31091">
-<div class="closing-contact" id="org6e40dc2">
+<div class="closing-inner" id="org0e7abb0">
+<div class="cols" id="org4e57e8d">
+<div class="col" id="org8f179ce">
+<div class="closing-contact" id="org6a6770b">
 <strong><span data-config="presenter"></span></strong><br>
 <span data-config="department"></span>, <span data-config="institution"></span><br>
 Technikumstrasse 71, Winterthur 8400<br>
 <a data-config-href="email" style="color:var(--theme-light);"><span data-config="email"></span></a>
 
-<div id="orgee2d68f" class="figure">
+<div id="orga2f70aa" class="figure">
 <p><img src="./assets/imgs/contact_qr.png" alt="contact_qr.png" width="200px" height="200px" />
 </p>
 </div>
@@ -896,14 +896,14 @@ Technikumstrasse 71, Winterthur 8400<br>
 </div>
 
 </div>
-<div class="col" id="org4c2ca8c">
+<div class="col" id="org9eebe88">
 
-<div id="org972f1fe" class="figure">
+<div id="org63ad6f0" class="figure">
 <p><img src="./assets/imgs/portrait.jpg" alt="portrait.jpg" width="150px" height="150px" style="border-radius:150px; object-fit: cover;" />
 </p>
 </div>
 
-<div id="org7ff4827" class="figure">
+<div id="orga193869" class="figure">
 <p><img src="https://skach.org/wp-content/uploads/2025/10/ZHAW-1-1000x753.jpg" alt="ZHAW-1-1000x753.jpg" width="300px" height="250px" style="border-radius:10px; object-fit: cover;" />
 </p>
 </div>
