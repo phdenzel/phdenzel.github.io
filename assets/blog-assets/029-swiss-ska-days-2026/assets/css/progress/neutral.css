@@ -1,0 +1,4 @@
+/* neutral progress */
+.reveal.progress-neutral {
+  --progress-gradient: linear-gradient(to right, #1E2D3D, #2980B9, #D6EAF8);
+}

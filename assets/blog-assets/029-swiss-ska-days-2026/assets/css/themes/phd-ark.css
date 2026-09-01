@@ -1,0 +1,11 @@
+/* phd-ark theme (dark) */
+.reveal.theme-phd-ark {
+  --theme-primary:              #191919;
+  --theme-secondary:            #5F8AF7;
+  --theme-light:                #FDB760;
+  --theme-surface:              #5F8AF7;
+  --theme-on-primary:           #FFFFFF;
+  --theme-on-surface:           #191919;
+  --theme-footer-border-dark:   rgba(255,255,255,0.15);
+  --theme-footer-border-surface:rgba(0,0,0,0.15);
+}

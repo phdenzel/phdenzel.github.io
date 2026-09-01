@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Deep-learning in visibility space</title>
+<meta name="author" content="Philipp Denzel"/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="assets/css/phd-ark.css" id="theme"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/monokai.css"/>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/progress/phd-ark.css">
+<link rel="stylesheet" href="assets/css/phd-ark.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" class="slide-title has-logo">
+<div class="title-image">
+<img class="title-image" src="assets/imgs/SARAO_Heywood_etal_Munoz-Mateos.png">
+</div>
+<div class="title-box">
+<h1>Deep-learning in visibility space</h1>
+<h2></h2>
+<div><span data-config="collaborators"></span></div>
+<div><span data-config="addresses"></span></div>
+<div><span data-config="location"></span></div>
+</div>
+<div class="title-meta">
+<span data-config="institution"></span>&nbsp;|&nbsp;<span data-config="department"></span><br>
+2026-09-01 &nbsp;|&nbsp; Philipp Denzel
+</div>
+<div class="collab-logos">
+<!-- <img src="assets/logos/armasuisse-logo-color.svg" alt="armasuisse"><span>Armasuisse CYD campus</span><br> -->
+<!-- <img src="assets/logos/uzh-logo-white.svg" alt="UZH"><span></span><br> -->
+<!-- <img src="assets/logos/eth-logo-white.svg" alt="ETH"><span></span><br> -->
+</div>
+<!-- <a class="title-qr" id="title-qrcode" href="https://www.skao.int/sites/default/files/documents/Denzel01.pdf" target="_blank" rel="noopener noreferrer" title="Open the chapter PDF"></a> -->
+<!-- <a class="title-qr-label" href="https://www.skao.int/sites/default/files/documents/Denzel01.pdf">AASKAII/Denzel01</a> -->
+<div class="particles-host" id="phd-ark-particles"></div>
+</section>
+<script>
+  REVEALJS_VERSION = '5.2.1';
+
+  Object.assign(CONFIG, {
+    email:         'denp@zhaw.ch',
+    location:      'Swiss SKA Days 2026, Neuchâtel',
+    project:       'Deep-learning in visibility space',
+    collaborators: [
+      'Philipp Denzel$^1$',
+      'Thamena Essahaty$^{1,2}$',
+      /* 'Daniel Barco$^1$', */
+      /* 'Marc Stadelmann$^1$', */
+      /* 'Morris Ohrnberger$^1$', */
+      /* 'Michele Bianco$^4$', */
+      /* 'Prasenjit Saha$^5$', */
+      'Frank-Peter Schilling$^1$',
+      /* 'Jasmia Bogojeska$^1$', */
+      'Elena Gavagnin$^{1,3}$',
+    ],
+
+    addresses: [
+      "$^1$Centre for Artificial Intelligence, ZHAW, Winterthur, Switzerland",
+      "<br>$^2$School of Engineering & Computer Science, VUW, Wellington, New Zealand",
+      "<br>$^3$Institute of Business Information Technology, ZHAW, Winterthur, Switzerland"
+      /* "<br>$^4$Institute for Particle Physics & Astrophysics, ETHZ, Zurich" */
+      /* "<br>$^5$Department of Astrophysics, UZH, Zurich" */
+    ],
+
+    logos: [
+      'assets/logos/zhaw-logo*.svg',
+      'assets/logos/skach-logo*.svg',
+      /* 'assets/logos/skao-logo*.svg', */
+      /* 'assets/logos/phd-ark-logo*.svg', */
+    ],
+    theme: 'skao',
+    progressGradient: 'skao',
+ });
+
+ CONFIG.particles.enabled = true;
+
+</script>
+<section>
+<section id="slide-why-visibility" class="slide-theme">
+<h2 id="why-visibility">Why act in visibility space?</h2>
+<div class="cols" id="orgd6c23a9">
+<div class="col" id="org50219a8">
+<div class="dense" id="org744e7a1">
+<p class="col-header">
+<b>The sampling problem</b>
+</p>
+
+<p>
+Van Cittert-Zernike: \(\mathcal{V}(u,v) = \mathcal{F}\{A(l,m)\,I(l,m)\}\)
+</p>
+<ul>
+<li>Correlating at baselines &rarr; \((u,v)\) sample of Fourier attenuated sky</li>
+
+</ul>
+<p>
+<b>More</b> \((u,v)\) samples &rarr; <b>better</b> \(\hat{I}\)
+</p>
+<ul>
+<li>Finite set of samples: image reconstruction is <b>ill-posed</b></li>
+
+</ul>
+<p>
+Every method closes the gap with a <b>prior</b>
+</p>
+<ul>
+<li>e.g. <b>CLEAN</b> assumes the sky is composed of point sources</li>
+<li>Problematic for faint, <b>extended</b>, complex structures</li>
+
+</ul>
+
+
+<p class="col-header">
+<b>Our goal</b>
+</p>
+
+<ul>
+<li><b>Generate</b> missing visibility samples using DL <i>"at acquisition time"</i></li>
+<li><b>Denoising and super-resolving</b> the reconstructed image downstream</li>
+
+</ul>
+
+<ul class="accent">
+<li><i>Learning</i> the prior instead of asserting it</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col" id="org01567b5">
+<div class="figure-box" id="orgd07b223">
+
+<div id="orgf963752" class="figure">
+<p><img src="./assets/imgs/deep_uv_oskar.png" alt="deep_uv_oskar.png" width="470px" />
+</p>
+<p><span class="figure-number">Figure 1: </span>OSKAR, <b>24 h</b> observation of the same sky. Left: SKA-Mid-<b>AA1</b>, 36 baselines. Right: <b>AA4</b>, 19,503 baselines. Top: \((u,v)\) coverage; bottom: the resulting dirty image.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-related-work" class="slide-theme has-logo">
+<h2 id="related-work">Previous work</h2>
+<div class="cols" id="org9c1f03a">
+<div class="col" id="orge1c101a">
+<p class="col-header">
+<b><i>radionets</i></b>
+</p>
+<div class="dense" id="org3d06176">
+<p>
+(Schmidt+22, Fröse+26)  &mdash; the only close precedent:
+</p>
+
+<ul>
+<li>sampled cells in, <b>complete</b> \((u,v)\) plane out</li>
+<li>but <b>one aggregated 2-D plane</b> per observation &mdash; <i>no time axis</i></li>
+<li>trained on a <b>single array</b> (VLBA &mdash; <b>10 antennas</b>, 45 baselines)</li>
+
+</ul>
+
+<ul class="accent">
+<li>Low number of baselines <br /></li>
+<li><i>time axis collapsed</i> &mdash; one plane in, one plane out</li>
+
+</ul>
+
+</div>
+
+<div class="figure-box" id="orga86b359">
+
+<div id="org97d12b7" class="figure">
+<p><img src="./assets/imgs/radionets.jpg" alt="radionets.jpg" height="200px" />
+</p>
+</div>
+
+</div>
+
+<div class="dense" id="org7afbfa6">
+<p class="small">
+radionets approach: masked <b>amplitude</b> (top) and <b>phase</b> (bottom) of one <i>finished</i> \((u,v)\) plane in &rarr; dense amplitude and phase out, then an inverse FT to the image. <b>8 residual blocks</b>, super-resolution CNN.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="col" id="orge561de1">
+<p class="col-header">
+<i>MSc thesis by Essahaty</i>
+</p>
+
+<p>
+(Thamena Essahaty, ZHAW &times; VUW Wellington NZ, 2026)
+</p>
+<p class="accent">
+<i>"Inferring Interference: Deep Learning for Radio Telescope Data Enhancement"</i>
+</p>
+
+
+<div id="orgfdf34bb" class="figure">
+<p><img src="./assets/imgs/thamena.png" alt="thamena.png" width="150px" height="150px" style="margin-left: 100px; border-radius: 150px; object-fit: cover;" />
+</p>
+</div>
+
+
+<p class="small">
+Supervised by Philipp Denzel (ZHAW) and Bing Xue (VUW).
+</p>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-visibility-data" class="slide-theme">
+<h2 id="visibility-data">Visibilities are large</h2>
+<div class="cols" id="org51019fe">
+<div class="col" id="org712dd33">
+<div class="dense" id="orgefacb0b">
+<p class="col-header">
+<b>Visibility tensor</b>
+</p>
+
+<p>
+One visibility tensor &mdash; SKA-Low:
+</p>
+
+<p>
+\[V \in \mathbb{C}^{\,T \times F \times B \times P}\]
+</p>
+
+<ul>
+<li><b>T</b> timesteps &mdash; @ 1s integrations (3600 for 1h)</li>
+<li><b>F</b> frequency channels &mdash; \(O(10^2\) &ndash; \(10^5)\)</li>
+<li><b>B</b> baselines &mdash; \(\frac{N(N-1)}{2}\) cross-correlations of N stations/dishes</li>
+<li><b>P</b> polarisations, Stokes I, Q, U, and V</li>
+
+</ul>
+
+
+<p class="small">
+At <code>complex64</code>, scaling the baseline axis only ($T$=3600, $F$=64, $P$=4; window = 16 timesteps, stride 8 &rarr; 449 windows):
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">stage</th>
+<th scope="col" class="org-right">stations</th>
+<th scope="col" class="org-left">baselines</th>
+<th scope="col" class="org-left">file</th>
+<th scope="col" class="org-left">window</th>
+<th scope="col" class="org-left">timestep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>AA2</b></td>
+<td class="org-right">64</td>
+<td class="org-left">2,016</td>
+<td class="org-left"><b>13.8 GiB</b></td>
+<td class="org-left"><b>63 MiB</b></td>
+<td class="org-left">3.94 MiB</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>AA&lowast;</b></td>
+<td class="org-right">307</td>
+<td class="org-left">46,971</td>
+<td class="org-left"><b>323 GiB</b></td>
+<td class="org-left"><b>1.43 GiB</b></td>
+<td class="org-left">91.7 MiB</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>AA4</b></td>
+<td class="org-right">512</td>
+<td class="org-left">130,816</td>
+<td class="org-left"><b>898 GiB</b></td>
+<td class="org-left"><b>3.99 GiB</b></td>
+<td class="org-left">256 MiB</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+</div>
+
+<div class="col" id="org026c552">
+<div class="figure-box" id="org7310f45">
+
+<div id="org0089348" class="figure">
+<p><img src="./assets/imgs/uv_coverage_growth.png" alt="uv_coverage_growth.png" height="500px" />
+</p>
+</div>
+
+</div>
+
+<div class="dense" id="orgba121dc">
+<p class="small">
+An SKA-Low AA2 simulation, 1 &rarr; 449 windows (2h): the sidelobes fall away as the Earth turns.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-task-design" class="slide-theme">
+<h3 id="task-design">How we posed the task</h3>
+<div class="cols" id="orgfeaa0a7">
+<div class="col" id="orged6c6ed">
+<div class="dense" id="org6ddeb9c">
+<p class="col-header" style="margin-top: 100px;">
+<b>Three problem formulations</b>
+</p>
+
+<ul>
+<li><b>Multistep forecasting</b> &mdash; \(f_\theta(V_{1:t}) = \hat{V}_{t+1:T}\): predict the \((u,v)\) slices not yet measured</li>
+<li><b>Fourier-plane super-resolution</b> &mdash; a dense \(\hat{V}\) from a sparse \(V\)</li>
+<li><b>Latent prediction</b> &mdash; compress each slice \(V_t \to z_t\), forecast \(\hat{z}_{t+1}\), decode</li>
+
+</ul>
+
+<p class="accent">
+All three are <b>3-D</b> by construction: two \((u,v)\) axes plus time.
+</p>
+
+</div>
+
+</div>
+
+<div class="col" id="org10aef9f">
+<div class="dense" id="org8edc754">
+<p class="col-header">
+<b>Four architectures compared</b>
+</p>
+
+<ul>
+<li><b>3D U-Net</b> &mdash; convolutional baseline</li>
+<li><b>3D patch-based ViT</b> &mdash; spatiotemporal patch embeddings</li>
+<li><b>3D slice-based ViT</b> &mdash; one whole \((u,v)\) slice per token, attention across time</li>
+<li><b>Attention autoencoder + latent ViT</b> &mdash; forecasting on top of a learned compression</li>
+
+</ul>
+
+<p class="col-header">
+<b>Training</b>
+</p>
+<ul>
+<li>with a sparsity-aware, flux-weighted loss</li>
+
+</ul>
+
+<p class="small">
+<b>Evaluation</b>
+</p>
+<ul>
+<li>PSNR in the Fourier plane (F)</li>
+<li>PSNR / MSSIM on the reconstructed dirty image (I)</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-deep_uv_sims" class="slide-theme">
+<h2 id="deep_uv_sims">Basic SKA-Low AA2 GLEAM-like simulations</h2>
+<div class="figure-box" id="org767400b">
+
+<div id="org0ab7076" class="figure">
+<p><img src="./assets/imgs/deep_uv_catalogue.png" alt="deep_uv_catalogue.png" height="240px" />
+</p>
+<p><span class="figure-number">Figure 2: </span><b>Synthetic catalogue</b>: GLEAM-like flux and spectral-index distributions.</p>
+</div>
+
+</div>
+
+<div class="figure-box" id="org3028e6b">
+
+<div id="orgd010417" class="figure">
+<p><img src="./assets/imgs/deep_uv_fov.png" alt="deep_uv_fov.png" height="240px" />
+</p>
+<p><span class="figure-number">Figure 3: </span>One realisation &mdash; 5° field at 200 MHz, per-source spectral profile, and the Faraday-rotated Q/U.</p>
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-deep_uv_experiments" class="slide-theme">
+<h3 id="deep_uv_experiments">Polarization model</h3>
+<div class="cols" id="org53e941c">
+<div class="col" id="org9eac19d">
+<p>
+<b>Simple model (intrinsic + galactic components)</b>
+\[ P(\lambda^2) = p_0\times I\times\exp{\left( 2i (\chi_0 + \phi_\text{RM}\lambda^2) \right)} \times \mathcal{D}(\lambda^2) \]
+</p>
+
+<p>
+where 
+</p>
+<ul>
+<li>\(\phi_0\): intrinsic fractional polarization</li>
+<li>\(\chi_0\): intrinsic polarization angle</li>
+<li>\(\phi_\text{RM} = \text{RM}_\text{src} + \text{RM}_\text{gal}\): rotation measure <br />
+The galactic term, we fetch from <a href="https://www.aanda.org/articles/aa/abs/2022/01/aa40486-21/aa40486-21.html">Hutschenreuter+20</a> measurements</li>
+<li>\(\mathcal{D}(\lambda^2)\): depolarization function</li>
+
+</ul>
+
+<p>
+The Q and U terms are the real and imaginary parts of \(P(\lambda^2)\). The V term is in almost all cases 0.
+</p>
+
+</div>
+
+<div class="col" id="orgc6b156a">
+<p>
+
+</p>
+
+<div class="figure-box" id="org62ced92">
+
+<div id="org65135a3" class="figure">
+<p><img src="./assets/imgs/deep_uv_faraday.png" alt="deep_uv_faraday.png" width="750px" />
+</p>
+<p><span class="figure-number">Figure 4: </span>Galactic Faraday Rotation by <a href="https://www.aanda.org/articles/aa/abs/2022/01/aa40486-21/aa40486-21.html">Hutschenreuter+20</a>.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-metric-gap" class="slide-theme">
+<h2 id="metric-gap">A metric gap</h2>
+<div class="cols" id="org7278305">
+<div class="col" id="orgd5289af">
+<p class="small">
+<b>200 simulations, centred sources, 50 epochs</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Model</th>
+<th scope="col" class="org-right">PSNR (F)</th>
+<th scope="col" class="org-right">PSNR (I)</th>
+<th scope="col" class="org-right">MSSIM (I)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">3D patch ViT</td>
+<td class="org-right">9.09</td>
+<td class="org-right">26.8</td>
+<td class="org-right">0.180</td>
+</tr>
+
+<tr>
+<td class="org-left">3D slice ViT</td>
+<td class="org-right">25.2</td>
+<td class="org-right">31.5</td>
+<td class="org-right">0.530</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>3D U-Net</b></td>
+<td class="org-right"><b>27.4</b></td>
+<td class="org-right"><b>32.4</b></td>
+<td class="org-right"><b>0.683</b></td>
+</tr>
+</tbody>
+</table>
+
+<p class="small">
+<b>1000 simulations, offset sources, 150 epochs</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Model</th>
+<th scope="col" class="org-right">PSNR (F)</th>
+<th scope="col" class="org-right">PSNR (I)</th>
+<th scope="col" class="org-right">MSSIM (I)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">3D patch ViT</td>
+<td class="org-right">6.87</td>
+<td class="org-right">23.6</td>
+<td class="org-right">0.120</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>3D slice ViT</b></td>
+<td class="org-right"><b>29.5</b></td>
+<td class="org-right"><b>35.7</b></td>
+<td class="org-right"><b>0.680</b></td>
+</tr>
+
+<tr>
+<td class="org-left">3D U-Net</td>
+<td class="org-right">29.1</td>
+<td class="org-right">33.7</td>
+<td class="org-right">0.640</td>
+</tr>
+</tbody>
+</table>
+
+<p class="accent">
+The U-Net won every metric while reconstructing <b>almost nothing</b>.
+</p>
+
+</div>
+
+<div class="col" id="org5e2401d">
+<div class="figure-box" id="orgd833917">
+
+<div id="org14cea7d" class="figure">
+<p><img src="./assets/imgs/fig_metric_trap.png" alt="fig_metric_trap.png" width="68%" />
+</p>
+</div>
+
+</div>
+
+<p class="small">
+Reconstruction (left) vs. truth (right): patch ViT, slice ViT, U-Net.
+</p>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-inductive-bias" class="slide-theme">
+<h2 id="inductive-bias">Inductive bias must match the physics</h2>
+<div class="figure-box" id="org9278f3c">
+
+<div id="orgcaf51db" class="figure">
+<p><img src="./assets/imgs/fig_inductive_bias.png" alt="fig_inductive_bias.png" width="74%" />
+</p>
+</div>
+
+</div>
+
+<p class="small">
+Predicted centre slices in the <i>u-v</i> plane. Left: patch ViT. Centre: slice ViT. Right: U-Net.
+</p>
+
+<ul>
+<li><b>Patch tokenisation</b> assumes neighbouring pixels form a coherent spatial neighbourhood. In the Fourier domain adjacent frequels need not be adjacent baselines &mdash; so it hallucinated smooth, image-like blobs</li>
+<li><b>Convolutions</b> assume locality and smoothness &mdash; also wrong for globally-coupled visibility data</li>
+<li><b>Slice tokenisation</b> &mdash; one <i>u-v</i> slice per token, attention across time &mdash; matches the real structure, and wins once trivial solutions stop being rewarded</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-physics-in-data" class="slide-theme">
+<h2 id="physics-in-data">Representations are important: learning latents</h2>
+<div class="cols" id="orga583b46">
+<div class="col" id="orgdaf0c8d">
+<div class="dense" id="org7b1726d">
+<p class="small">
+<b>Latent compression (200 epochs)</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Model / condition</th>
+<th scope="col" class="org-right">PSNR (I)</th>
+<th scope="col" class="org-right">MSSIM (I)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">AE (f16)</td>
+<td class="org-right">20.3</td>
+<td class="org-right">0.00</td>
+</tr>
+
+<tr>
+<td class="org-left">AE (f16) + amplitude/phase</td>
+<td class="org-right">24.4</td>
+<td class="org-right">0.08</td>
+</tr>
+
+<tr>
+<td class="org-left">AE (f8)</td>
+<td class="org-right">34.7</td>
+<td class="org-right">0.77</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>AE (f8) + amplitude/phase</b></td>
+<td class="org-right"><b>41.9</b></td>
+<td class="org-right"><b>0.92</b></td>
+</tr>
+</tbody>
+</table>
+
+
+<ul>
+<li>The latent respects the spatial-frequency coordinates better, and produces <b>realistic</b> emission</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col" id="orga6b98d3">
+<div class="figure-box" id="orgd28c747">
+
+<div id="orgeae8910" class="figure">
+<p><img src="./assets/imgs/deep_uv_preliminaries.png" alt="deep_uv_preliminaries.png" width="100%" />
+</p>
+</div>
+
+</div>
+
+<div class="dense" id="orgb9eadce">
+<p class="small">
+Latent <i>forecasting</i> still has problems &mdash; the learning
+objective splits the visibility into amplitude and phase, where
+amplitudes are prioritized without intervention. Phase contains
+positional information.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-lessons-learned" class="slide-theme">
+<h2 id="lessons-learned">Lessons learned</h2>
+<div class="cols" id="orgfaf4aa8">
+<div class="col" id="orgc1ce8ee">
+<p>
+<b>"Physics-informed" design</b>
+</p>
+<ul>
+<li><b>Spatiotemporal structure is non-negotiable</b> <br />
+Models need spatial coherence AND temporal continuity (3D); 2D formulations fail</li>
+<li><b>Slice-based ViT respects uv-plane topology</b> <br />
+Attention over full slices</li>
+<li><b>Amplitude-weighting prevents collapse</b> <br />
+generic MSE doesn't work, scaled residuals yield better results</li>
+
+</ul>
+
+</div>
+
+<div class="col" id="org6514156">
+<p>
+<b>Challenge</b>
+</p>
+<ul class="accent">
+<li><b>Scalability bottleneck</b> <br />
+Compression is necessary to make AA* and AA4 feasible</li>
+
+</ul>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-basis-transformations" class="slide-theme">
+<h2 id="basis-transformations">Compression &mdash; measured, axis by axis</h2>
+<div class="dense" id="org9e58d28">
+<ul>
+<li><b>Time</b> &mdash; Chebyshev, our best axis</li>
+<li><b>Frequency</b> &mdash; compression &times;2 but larger residual</li>
+
+</ul>
+
+</div>
+
+<div class="figure-box" id="orgf883576">
+
+<div id="org31b5334" class="figure">
+<p><img src="./assets/imgs/compression_axes.png" alt="compression_axes.png" width="88%" />
+</p>
+</div>
+
+</div>
+
+<p class="accent">
+Time \(\times\) frequency: $&asymp;$*13&times;* at $W$=256. The baseline axis gives <i>nothing</i>.
+</p>
+</section>
+</section>
+<section>
+<section id="slide-dc-ae" class="slide-theme">
+<h2 id="dc-ae">Deep compression</h2>
+<div class="cols" id="org2ae9cdc">
+<div class="col" id="org47839f8">
+<div class="dense" id="org118f9ed">
+<p class="col-header">
+Deep Compression Autoencoder
+</p>
+
+<p>
+(MIT Han Lab, <a href="https://arxiv.org/abs/2410.10733">arXiv:2410.10733</a>) &mdash; the encoder behind NVIDIA's <b>SANA</b>:
+</p>
+
+<ul>
+<li>spatial compression <b>32&times;</b>, <b>64&times;</b>, <b>128&times;</b>, where an SD-VAE stalls at <b>8&times;</b></li>
+<li><code>dc-ae-f32c32</code>: \(512\times512 \rightarrow 16\times16\times32\)</li>
+<li><b>Residual autoencoding</b> &mdash; learn residuals on space-to-channel transformed features</li>
+<li><b>Decoupled high-resolution adaptation</b> &mdash; a three-phase training schedule</li>
+<li><b>19.1&times;</b> inference and <b>17.9&times;</b> training speed-up on ImageNet-512, at better FID than SD-VAE-f8</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col" id="orgc9d5f98">
+<div class="figure-box" id="org2014a18">
+
+<div id="org041e6b5" class="figure">
+<p><img src="./assets/imgs/dc_ae_residual_autoencoding.png" alt="dc_ae_residual_autoencoding.png" width="100%" />
+</p>
+</div>
+
+</div>
+
+<div class="dense" id="org0e8c830">
+<p class="small">
+<b>Residual autoencoding</b> (Chen+25, Fig. 4). A <i>non-parametric</i> space-to-channel shortcut is added around every down- and upsample block, so the learned module only has to fit the <b>residual</b>: \(H\times W\times C \rightarrow \frac{H}{2}\times\frac{W}{2}\times 4C\), channel-averaged back to \(2C\). Nothing is discarded &mdash; resolution is <i>traded for channels</i>.
+</p>
+
+<p class="accent">
+That shortcut is what makes 32&ndash;128&times; compression <i>trainable</i> at all.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-outlook" class="slide-theme has-logo">
+<h2 id="outlook">Outlook</h2>
+<ol>
+<li><b>The representation is important</b> &mdash; amplitude/phase: an AE at f8 reaches <b>0.92</b> MSSIM (I).</li>
+<li><b>Inductive bias must match the sampling</b> &mdash; patch and convolutional priors assume an image; the \((u,v)\) plane is not one.</li>
+<li>forecasting favours <b>amplitude</b>, but <i>position lives in phase</i>.</li>
+
+</ol>
+
+<p class="accent">
+Next: phase-aware objectives \(\cdot\) deep compression autoencoders \(\cdot\) latent forecasting on a video-prediction backbone
+</p>
+</section>
+</section>
+<section>
+<section id="slide-qr-code" class="slide-theme has-logo">
+<h2 id="qr-code">Slides</h2>
+<div class="centered-col" id="orgeebcaa2">
+<p class="col-header" style="margin: 0;">
+<b>Slides (online version)</b>
+</p>
+
+<div id="qrcode" style="background: white; padding: 16px; border-radius: 8px; margin: 0 auto;" class="div">
+
+</div>
+
+
+<p style="text-align: center; opacity: 0.6;">
+on <a href="https://phdenzel.github.io/assets/blog-assets/029-deep-learning-in-visibility-space/slides.html" style="text-align: center; opacity: 0.6;">phdenzel.github.io</a>
+</p>
+
+</div>
+
+
+<script>
+new QRCode(document.getElementById("qrcode"), {
+text: "https://phdenzel.github.io/assets/blog-assets/029-deep-learning-in-visibility-space/slides.html",
+width: 320,
+height: 320,
+colorDark: "#000000",
+colorLight: "#ffffff",
+correctLevel: QRCode.CorrectLevel.H
+});
+</script>
+</section>
+</section>
+<section>
+<section id="slide-contact" class="slide-closing">
+<h2 id="contact">Contact</h2>
+<div class="closing-inner" id="org0e0b011">
+<div class="cols" id="orgfee9e59">
+<div class="col" id="org0a31091">
+<div class="closing-contact" id="org6e40dc2">
+<strong><span data-config="presenter"></span></strong><br>
+<span data-config="department"></span>, <span data-config="institution"></span><br>
+Technikumstrasse 71, Winterthur 8400<br>
+<a data-config-href="email" style="color:var(--theme-light);"><span data-config="email"></span></a>
+
+<div id="orgee2d68f" class="figure">
+<p><img src="./assets/imgs/contact_qr.png" alt="contact_qr.png" width="200px" height="200px" />
+</p>
+</div>
+
+</div>
+
+</div>
+<div class="col" id="org4c2ca8c">
+
+<div id="org972f1fe" class="figure">
+<p><img src="./assets/imgs/portrait.jpg" alt="portrait.jpg" width="150px" height="150px" style="border-radius:150px; object-fit: cover;" />
+</p>
+</div>
+
+<div id="org7ff4827" class="figure">
+<p><img src="https://skach.org/wp-content/uploads/2025/10/ZHAW-1-1000x753.jpg" alt="ZHAW-1-1000x753.jpg" width="300px" height="250px" style="border-radius:10px; object-fit: cover;" />
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+</section>
+</div>
+</div>
+<script src="assets/js/theme.js"></script> <script src="assets/js/footer.js"></script> <script src="assets/js/logos.js"></script> <script src="assets/js/title-qr.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/search/search.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+controls: true,
+progress: true,
+history: false,
+center: true,
+slideNumber: 'c',
+rollingLinks: false,
+keyboard: true,
+mouseWheel: false,
+fragmentInURL: false,
+hashOneBasedIndex: false,
+pdfSeparateFragments: true,
+overview: true,
+width: 1280,
+height: 720,
+margin: 0.00,
+minScale: 0.20,
+maxScale: 2.00,
+
+transition: 'none',
+transitionSpeed: 'fast',
+hash: true, slideNumber: false, navigationMode: 'linear', controlsTutorial: false, backgroundTransition: 'none', center: false, mathjax3: { mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } }, markdown: { smartypants: true },
+
+// Plugins with reveal.js 4.x and later
+plugins: [ RevealHighlight, RevealMarkdown, RevealSearch, RevealNotes, RevealMath ],
+
+// Optional libraries used to extend reveal.js
+dependencies: [
+]
+
+});
+</script>
+<script src="assets/js/particles.js"></script>
+</body>
+</html>

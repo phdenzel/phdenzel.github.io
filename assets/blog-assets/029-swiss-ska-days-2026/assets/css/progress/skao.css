@@ -1,0 +1,4 @@
+/* skao progress */
+.reveal.progress-skao {
+  --progress-gradient: linear-gradient(to right, #1B0066, #621A7A, #A0126E, #DA0767);
+}

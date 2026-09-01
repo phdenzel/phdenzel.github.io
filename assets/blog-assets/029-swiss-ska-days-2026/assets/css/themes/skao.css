@@ -1,0 +1,11 @@
+/* skao theme */
+.reveal.theme-skao {
+  --theme-primary:              #10122A;
+  --theme-secondary:            #544cf6;
+  --theme-light:                #F81C80;
+  --theme-surface:              #1B0066;
+  --theme-on-primary:           #FFFFFF;
+  --theme-on-surface:           #FFFFFF;
+  --theme-footer-border-dark:   rgba(255,255,255,0.15);
+  --theme-footer-border-surface:rgba(255,255,255,0.15);
+}

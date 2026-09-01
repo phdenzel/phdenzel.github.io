@@ -1,0 +1,11 @@
+/* neutral theme (dark) */
+.reveal.theme-neutral {
+  --theme-primary:              #1E2D3D;
+  --theme-secondary:            #2980B9;
+  --theme-light:                #7FB3D3;
+  --theme-surface:              #D6EAF8;
+  --theme-on-primary:           #FFFFFF;
+  --theme-on-surface:           #000000;
+  --theme-footer-border-dark:   rgba(255,255,255,0.15);
+  --theme-footer-border-surface:rgba(0,0,0,0.10);
+}

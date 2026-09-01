@@ -1,0 +1,4 @@
+/* neon progress */
+.reveal.progress-neon {
+  --progress-gradient: linear-gradient(to right, #FF3CAC, #784BA0, #5F8AF7);
+}
